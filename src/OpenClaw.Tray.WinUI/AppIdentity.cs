@@ -8,6 +8,9 @@ namespace OpenClawTray;
 /// </summary>
 internal static class AppIdentity
 {
+    /// <summary>Suggested existing Gateway address shown during Smart-Agent setup.</summary>
+    public const string DefaultRemoteGatewayUrl = OpenClawAppIdentity.DefaultRemoteGatewayUrl;
+
 #if DEV_BUILD
     /// <summary>Human-visible app name shown in tray tooltips, window titles, and notifications.</summary>
     public const string DisplayName = OpenClawAppIdentity.DevDisplayName;

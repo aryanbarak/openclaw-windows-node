@@ -107,6 +107,9 @@ public static class OpenClawAppIdentity
     public static int GetLocalMcpPort(string? identity) =>
         NormalizeIdentity(identity) == DevIdentity ? DevLocalMcpPort : ReleaseLocalMcpPort;
 
+    /// <summary>The Owner's SmartAgent Gateway, suggested when adding a remote Gateway.</summary>
+    public const string DefaultRemoteGatewayUrl = "wss://agent.smartaryn.com";
+
     public static string NormalizeIdentity(string? identity)
     {
         if (string.IsNullOrWhiteSpace(identity))

@@ -134,7 +134,8 @@ public sealed partial class SetupWindow : Window
         Func<bool, CancellationToken, Task>? applyNativeStartup = null,
         bool startupRegistrationAllowed = true,
         Action<TraySettingsConfig, bool?, bool>? persistChoices = null,
-        GatewayConnectionManager? connectionManager = null)
+        GatewayConnectionManager? connectionManager = null,
+        string? suggestedRemoteGatewayUrl = null)
     {
         _startupRegistrationAllowed = startupRegistrationAllowed;
         _dataDir = dataDir ?? SetupContext.ResolveDataDir();
@@ -316,7 +317,7 @@ public sealed partial class SetupWindow : Window
         }
         _config.ApplyUiDefaults(rollbackOnFailure: setupArguments.RollbackOnFailure);
         _localAiRecoveryBaseline = LocalAiRecoveryConfigurationBaseline.Capture(_config);
-        AccessDraft = new SetupAccessDraft(_config);
+        AccessDraft = new SetupAccessDraft(_config, suggestedRemoteGatewayUrl);
         if (startAtLocalAiRecoveryReview)
         {
             _config.LocalAiRecoveryGatewayId = localAiRecoveryGatewayId;
@@ -330,6 +331,7 @@ public sealed partial class SetupWindow : Window
             if (!string.IsNullOrWhiteSpace(localAiRecoveryModelId))
             {
                 _config.LocalAi.SelectedModelId = localAiRecoveryModelId;
+                _config.LocalAi.InstalledReceiptModelId = localAiRecoveryModelId;
                 _pinLocalAiRecoveryModel = true;
             }
             if (localAiRecoveryRequestedPort is { } requestedPort &&
@@ -531,7 +533,7 @@ public sealed partial class SetupWindow : Window
                 if (!accepted)
                 {
                     NavigateToComplete(false, TimeSpan.Zero, _config.LogPath,
-                        result.Error ?? SetupLocalization.GetString("Onboarding_Native_Failed"));
+                        result.Error ?? SetupLocalization.GetString("Onboarding_NativeConnection_Failed"));
                     return;
                 }
                 SelectGatewayRoute(route, gatewayAvailable: true);
@@ -602,6 +604,7 @@ public sealed partial class SetupWindow : Window
         _config.GatewayPort = target.GatewayPort;
         _config.GatewayUrl = null;
         _config.LocalAi.SelectedModelId = target.ModelCatalogId;
+        _config.LocalAi.InstalledReceiptModelId = target.ModelCatalogId;
         if (target.RequestedLocalAiPort is { } port)
             _config.LocalAi.Port = port;
         _config.LocalAi.Enabled = true;

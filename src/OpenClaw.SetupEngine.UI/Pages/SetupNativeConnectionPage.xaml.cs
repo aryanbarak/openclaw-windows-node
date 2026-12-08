@@ -101,7 +101,8 @@ public sealed partial class SetupNativeConnectionPage : Page, IAsyncDisposable
             SharedToken = TokenInput.Password,
             SshTunnel = SshEnabled.IsOn
                 ? new(SshUserInput.Text, SshHostInput.Text, Port(RemotePortInput),
-                    Port(LocalPortInput), _draft.SshTunnel?.IncludeBrowserProxyForward ?? false, Port(SshPortInput))
+                    Port(LocalPortInput), _draft.SshTunnel?.IncludeBrowserProxyForward ?? false, Port(SshPortInput),
+                    _draft.SshTunnel?.RemoteHost ?? SshTunnelCommandLine.DefaultRemoteHost)
                 : null
         };
         _args.DraftChanged(_draft);
@@ -244,5 +245,5 @@ public sealed partial class SetupNativeConnectionPage : Page, IAsyncDisposable
             throw new InvalidOperationException(_incompleteCommitError);
     }
 
-    private static string S(string key) => SetupLocalization.GetString("Onboarding_Native_" + key);
+    private static string S(string key) => SetupLocalization.GetString("Onboarding_NativeConnection_" + key);
 }

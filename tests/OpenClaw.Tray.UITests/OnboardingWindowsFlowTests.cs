@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml.Automation.Provider;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Markup;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.Windows.ApplicationModel.Resources;
 using OpenClaw.SetupEngine;
 using OpenClaw.SetupEngine.UI;
 using OpenClaw.SetupEngine.UI.Controls;
@@ -770,6 +771,7 @@ public sealed class OnboardingWindowsFlowTests(UIThreadFixture ui, ITestOutputHe
                 System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(window, [route]);
             var editor = await MountedPageAsync<SetupNativeConnectionPage>(window, frame);
             AssertProgress(editor, stageCount: 5, current: 1);
+            AssertNativeConnectionLabels(editor);
             Find<Button>(editor, "CancelButton").Visibility = Visibility.Visible;
             var scale = editor.XamlRoot.RasterizationScale;
             window.AppWindow.Resize(new((int)(480 * scale), (int)(820 * scale)));
@@ -793,6 +795,35 @@ public sealed class OnboardingWindowsFlowTests(UIThreadFixture ui, ITestOutputHe
         }, new FailingNativeHost());
     }
 
+    [Fact]
+    public async Task NativeEditor_ShowsSuggestedRemoteGatewayWithoutConfiguringIt()
+    {
+        var host = new FailingNativeHost();
+        await WithWindowAsync(async (window, frame, _) =>
+        {
+            var security = await MountedPageAsync<SecurityNoticePage>(window, frame);
+            Assert.Equal("Smart-Agent Setup", window.Title);
+            Assert.Equal("Welcome to Smart-Agent", Find<TextBlock>(security, "WelcomeTitle").Text);
+            Assert.Equal("Smart-Agent is your AI assistant for getting things done on your PC.",
+                Find<TextBlock>(security, "WelcomeDescription").Text);
+            var brandMark = Find<Image>(Assert.IsType<Grid>(window.Content), "TitleBarBrandMark");
+            Assert.Equal(24, brandMark.Width);
+            Assert.NotNull(brandMark.Source);
+
+            typeof(SetupWindow).GetMethod("NavigateToNativeConnection",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+                .Invoke(window, [SetupGatewayRoute.Existing]);
+            var editor = await MountedPageAsync<SetupNativeConnectionPage>(window, frame);
+
+            Assert.Equal("wss://agent.smartaryn.com", Find<TextBox>(editor, "AddressInput").Text);
+            Assert.Null(window.AccessDraft.Config.GatewayUrl);
+            Assert.False(window.AccessDraft.GatewayAvailable);
+            Assert.Empty(host.Checks);
+            await SavePageProofAsync(window, editor, "smart-agent-suggested-gateway");
+        }, host: host, configGatewayUrl: null,
+            suggestedRemoteGatewayUrl: "wss://agent.smartaryn.com");
+    }
+
     [Theory]
     [InlineData(SetupGatewayRoute.Existing, 0)]
     [InlineData(SetupGatewayRoute.Remote, 1)]
@@ -809,6 +840,7 @@ public sealed class OnboardingWindowsFlowTests(UIThreadFixture ui, ITestOutputHe
             var editor = await MountedPageAsync<SetupNativeConnectionPage>(window, frame);
             Assert.Equal(route, window.AccessDraft.Route);
             AssertProgress(editor, stageCount: 5, current: 1);
+            AssertNativeConnectionLabels(editor);
             Find<TextBox>(editor, "AddressInput").Text = "wss://mounted-flow.invalid";
             Find<PasswordBox>(editor, "TokenInput").Password = "synthetic-unsent-test-token";
             Invoke(Find<Button>(editor, "CheckButton"));
@@ -827,10 +859,23 @@ public sealed class OnboardingWindowsFlowTests(UIThreadFixture ui, ITestOutputHe
             Invoke(Find<Button>(editor, "CheckButton"));
             await WaitAsync(() => host.Checks.Count == 2, "pending fake Check");
             Assert.False(Find<Button>(editor, "NextButton").IsEnabled);
+            var resultBar = Find<InfoBar>(editor, "ResultBar");
+            Assert.True(resultBar.IsOpen);
+            AssertNativeConnectionText("Checking", resultBar.Message);
+            Invoke(Find<Button>(editor, "CancelButton"));
+            await WaitAsync(() => Find<Button>(editor, "CheckButton").IsEnabled, "cancelled fake Check");
+            Assert.True(resultBar.IsOpen);
+            Assert.Equal(InfoBarSeverity.Informational, resultBar.Severity);
+            AssertNativeConnectionText("Cancelled", resultBar.Message);
+            Assert.Same(editor, frame.Content);
+            Assert.False(File.Exists(Path.Combine(data, "gateways.json")));
+
+            Invoke(Find<Button>(editor, "CheckButton"));
+            await WaitAsync(() => host.Checks.Count == 3, "pending fake Check before close");
             var cleanup = editor.DisposeAsync().AsTask();
             await cleanup.WaitAsync(TimeSpan.FromSeconds(10));
             Assert.Same(cleanup, editor.DisposeAsync().AsTask());
-            Assert.Equal(1, host.CancelledChecks);
+            Assert.Equal(2, host.CancelledChecks);
             Assert.True(host.Discards > 0);
             Assert.Equal("", Find<PasswordBox>(editor, "TokenInput").Password);
             Assert.False(window.AccessDraft.GatewayAvailable);
@@ -839,9 +884,40 @@ public sealed class OnboardingWindowsFlowTests(UIThreadFixture ui, ITestOutputHe
         Assert.All(host.Checks.Concat(host.Connects), request => Assert.Equal("wss://mounted-flow.invalid", request.GatewayUrl));
     }
 
+    private static void AssertNativeConnectionText(string suffix, object actual)
+    {
+        // Resolve expected copy independently, using the same default language context as the page.
+        var resources = new ResourceManager(Path.Combine(AppContext.BaseDirectory, "OpenClaw.Tray.WinUI.pri"));
+        var expected = resources.MainResourceMap.GetValue(
+            "Resources/Onboarding_NativeConnection_" + suffix, resources.CreateResourceContext()).ValueAsString;
+        var label = Assert.IsType<string>(actual);
+        Assert.False(string.IsNullOrWhiteSpace(label));
+        Assert.DoesNotContain("Onboarding_", label);
+        Assert.Equal(expected, label);
+    }
+
+    private static void AssertNativeConnectionLabels(SetupNativeConnectionPage editor)
+    {
+        AssertNativeConnectionText("Title", Find<TextBlock>(editor, "TitleText").Text);
+        AssertNativeConnectionText("Description", Find<TextBlock>(editor, "DescriptionText").Text);
+        foreach (var suffix in new[] { "Back", "Cancel", "Check", "Next" })
+            AssertNativeConnectionText(suffix, Find<Button>(editor, suffix + "Button").Content);
+        foreach (var suffix in new[] { "Address", "Code", "Token", "SshEnabled", "SshHost", "SshUser", "SshPort", "RemotePort", "LocalPort" })
+        {
+            AssertNativeConnectionText(suffix, Find<SettingsCard>(editor, suffix + "Card").Header);
+            var input = Assert.IsAssignableFrom<FrameworkElement>(
+                editor.FindName(suffix == "SshEnabled" ? suffix : suffix + "Input"));
+            AssertNativeConnectionText(suffix, AutomationProperties.GetName(input));
+        }
+        var ssh = Find<SettingsExpander>(editor, "SshExpander");
+        AssertNativeConnectionText("Ssh", ssh.Header);
+        AssertNativeConnectionText("SshDescription", ssh.Description);
+    }
+
     private async Task WithWindowAsync(
         Func<SetupWindow, Frame, string, Task> assertion, ISetupNativeConnectionHost? host = null, bool recovery = false,
-        bool nativeProof = false, ElementTheme theme = ElementTheme.Light)
+        bool nativeProof = false, ElementTheme theme = ElementTheme.Light,
+        string? configGatewayUrl = "wss://mounted-flow.invalid", string? suggestedRemoteGatewayUrl = null)
     {
         var repo = Environment.GetEnvironmentVariable("OPENCLAW_REPO_ROOT")
             ?? throw new InvalidOperationException("Set OPENCLAW_REPO_ROOT for mounted onboarding tests.");
@@ -858,7 +934,7 @@ public sealed class OnboardingWindowsFlowTests(UIThreadFixture ui, ITestOutputHe
         File.WriteAllText(configPath, JsonSerializer.Serialize(new SetupConfig
         {
             DistroName = "MountedFlow-NoRealDistro",
-            GatewayUrl = "wss://mounted-flow.invalid",
+            GatewayUrl = configGatewayUrl,
             Settings = new() { EnableNodeMode = true, EnableMcpServer = false, NodeOllamaInferenceEnabled = false },
         }));
         try
@@ -877,6 +953,7 @@ public sealed class OnboardingWindowsFlowTests(UIThreadFixture ui, ITestOutputHe
                     window = OnboardingNativeProof.CreateWindow(() => new SetupWindow(configPath: configPath, dataDir: data,
                         localDataDir: Path.Combine(directory, "local-data"), commandLineArgs: [],
                         distroNameOverride: "MountedFlow-NoRealDistro", nativeConnectionHost: host,
+                        suggestedRemoteGatewayUrl: suggestedRemoteGatewayUrl,
                         startAtLocalAiRecoveryReview: recovery, localAiRecoveryModelId: recovery ? "mounted-pinned-model" : null));
                     var root = Assert.IsType<Grid>(window.Content);
                     frame = Find<Frame>(root, "RootFrame");

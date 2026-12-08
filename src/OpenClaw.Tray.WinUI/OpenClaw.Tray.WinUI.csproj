@@ -281,7 +281,6 @@
           DependsOnTargets="GetVersion"
           Condition="'$(WindowsPackageType)' == 'MSIX'">
     <Error Text="MSIX packaging requested but Version is empty. Pass /p:Version=X.Y[.Z]." Condition="'$(Version)' == ''" />
-    <Error Text="Smart-Agent Store MSIX identity/publisher are not configured yet. Store packaging is intentionally fail-closed until Partner Center identity is approved." Condition="'$(DevBuild)' != 'true'" />
     <PropertyGroup>
       <_StrippedVersion>$([System.Text.RegularExpressions.Regex]::Replace('$(Version)', '[-+].*$', ''))</_StrippedVersion>
       <_VersionDotCount>$([System.Text.RegularExpressions.Regex]::Matches('$(_StrippedVersion)', '\.').Count)</_VersionDotCount>

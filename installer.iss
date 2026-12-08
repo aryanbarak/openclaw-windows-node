@@ -30,9 +30,10 @@
 ; packaged-app registration under this identity to decide whether the Store app is
 ; present, and a drift here would silently restore the destructive advice.
 ; Pinned by InnoMigrationContractTests.Installer_PinsTheStorePackageIdentity.
-; Smart-Agent never adopts the upstream OpenClaw Store migration contract.
-; Keep the upstream package identity/code for mergeability, but compile its runtime path out.
-#define MyStorePackageName "OpenClawFoundation.OpenClaw"
+; Smart-Agent never adopts the upstream OpenClaw Store migration contract: the value
+; is the Smart-Agent Partner Center reservation (Package.appxmanifest Identity/@Name),
+; and the migration runtime path stays compiled out below.
+#define MyStorePackageName "AryanBarakzai.Smart-Agent"
 #define MyStoreMigrationEnabled 0
 
 ; MyAppArch should be passed via /DMyAppArch=x64 or /DMyAppArch=arm64

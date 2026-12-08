@@ -11,18 +11,17 @@
   <!-- Version is patched at build time by the SyncAppxManifestVersionTarget in
        OpenClaw.Tray.WinUI.csproj from $(Version) (see docs/VERSIONING.md).
        The 0.0.0.0 below is a sentinel and is never shipped. -->
-  <!-- Identity/@Name and @Publisher below are retained only as the upstream template.
-       Smart-Agent Store MSIX packaging is fail-closed until its own Partner Center
-       package identity and publisher are approved. These upstream values must never ship
-       in a Smart-Agent package. Dev MSIX builds rewrite both values in obj/. -->
+  <!-- Identity/@Name, @Publisher and PublisherDisplayName are the Smart-Agent Partner Center
+       values (product 9PJK1RFSRJKL) verbatim. The Store re-signs the package to this identity.
+       Dev MSIX builds rewrite Name and Publisher in obj/. -->
   <Identity
-    Name="OpenClawFoundation.OpenClaw"
-    Publisher="CN=4BA40A7A-B719-4C40-BF91-84AF4F1136FC"
+    Name="AryanBarakzai.Smart-Agent"
+    Publisher="CN=C364B4A9-3399-4961-B2B4-36D29AC552C3"
     Version="0.0.0.0" />
 
   <Properties>
     <DisplayName>Smart-Agent</DisplayName>
-    <PublisherDisplayName>Smart-Agent</PublisherDisplayName>
+    <PublisherDisplayName>Aryan Barakzai</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
@@ -62,7 +61,7 @@
 
         <!-- Packaged COM activation for Microsoft.Toolkit.Uwp.Notifications. -->
         <desktop:Extension Category="windows.toastNotificationActivation">
-          <desktop:ToastNotificationActivation ToastActivatorCLSID="4195C1A8-252F-46CD-9CC1-E9593CF15D17" />
+          <desktop:ToastNotificationActivation ToastActivatorCLSID="EF9297B3-EEEB-4E50-8306-D1D118E04BC7" />
         </desktop:Extension>
 
         <com:Extension Category="windows.comServer">
@@ -72,7 +71,7 @@
               Arguments="-ToastActivated"
               DisplayName="Smart-Agent Toast Activator">
               <com:Class
-                Id="4195C1A8-252F-46CD-9CC1-E9593CF15D17"
+                Id="EF9297B3-EEEB-4E50-8306-D1D118E04BC7"
                 DisplayName="Smart-Agent Toast Activator" />
             </com:ExeServer>
           </com:ComServer>

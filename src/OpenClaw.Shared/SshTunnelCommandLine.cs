@@ -5,8 +5,21 @@ namespace OpenClaw.Shared;
 
 public static class SshTunnelCommandLine
 {
+    /// <summary>Forward target used when a tunnel does not name one: the SSH server's own loopback.</summary>
+    public const string DefaultRemoteHost = "127.0.0.1";
+
     private static readonly Regex s_validSshUser = new(@"^[a-zA-Z0-9._-]+$", RegexOptions.Compiled);
     private static readonly Regex s_validSshHost = new(@"^[a-zA-Z0-9._-]+$", RegexOptions.Compiled);
+
+    /// <summary>
+    /// True when <paramref name="remoteHost"/> can be used as an <c>-L</c> forward target:
+    /// a hostname or IPv4 address, with no option-like leading '-'.
+    /// </summary>
+    public static bool IsValidRemoteHost(string? remoteHost)
+    {
+        var value = remoteHost?.Trim();
+        return !string.IsNullOrEmpty(value) && !value.StartsWith('-') && s_validSshHost.IsMatch(value);
+    }
 
     // Fixed SSH options shared by every tunnel invocation.
     // Centralised here so the connection policy is visible and easy to review or adjust.
@@ -49,14 +62,27 @@ public static class SshTunnelCommandLine
         int localPort,
         bool includeBrowserProxyForward,
         int sshPort)
+        => BuildArguments(user, host, remotePort, localPort, includeBrowserProxyForward, sshPort, DefaultRemoteHost);
+
+    public static string BuildArguments(
+        string user,
+        string host,
+        int remotePort,
+        int localPort,
+        bool includeBrowserProxyForward,
+        int sshPort,
+        string remoteHost)
     {
         user = user.Trim();
         host = host.Trim();
+        remoteHost = string.IsNullOrWhiteSpace(remoteHost) ? DefaultRemoteHost : remoteHost.Trim();
 
         if (!s_validSshUser.IsMatch(user))
             throw new ArgumentException($"SSH user contains invalid characters: '{user}'", nameof(user));
         if (!s_validSshHost.IsMatch(host))
             throw new ArgumentException($"SSH host contains invalid characters: '{host}'", nameof(host));
+        if (!IsValidRemoteHost(remoteHost))
+            throw new ArgumentException($"SSH forward target contains invalid characters: '{remoteHost}'", nameof(remoteHost));
         ValidatePort(remotePort, nameof(remotePort));
         ValidatePort(localPort, nameof(localPort));
         ValidatePort(sshPort, nameof(sshPort));
@@ -68,9 +94,9 @@ public static class SshTunnelCommandLine
 
         var sb = new StringBuilder();
         sb.Append(BaseOptions);
-        AppendLocalForward(sb, localPort, remotePort);
+        AppendLocalForward(sb, localPort, remoteHost, remotePort);
         if (includeBrowserProxyForward)
-            AppendLocalForward(sb, localPort + 2, remotePort + 2);
+            AppendLocalForward(sb, localPort + 2, remoteHost, remotePort + 2);
         if (sshPort != 22)
         {
             sb.Append("-p ");
@@ -87,11 +113,13 @@ public static class SshTunnelCommandLine
         remotePort is >= 1 and <= 65533 &&
         localPort is >= 1 and <= 65533;
 
-    private static void AppendLocalForward(StringBuilder sb, int localPort, int remotePort)
+    private static void AppendLocalForward(StringBuilder sb, int localPort, string remoteHost, int remotePort)
     {
         sb.Append("-L ");
         sb.Append(localPort);
-        sb.Append(":127.0.0.1:");
+        sb.Append(':');
+        sb.Append(remoteHost);
+        sb.Append(':');
         sb.Append(remotePort);
         sb.Append(' ');
     }

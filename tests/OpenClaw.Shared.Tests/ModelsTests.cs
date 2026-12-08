@@ -184,6 +184,45 @@ public class SshTunnelCommandLineTests
     }
 
     [Fact]
+    public void BuildArguments_ForwardsToPrivateRemoteHost()
+    {
+        // A Gateway that publishes no host port is reachable from the SSH server only on its
+        // private (for example container bridge) address.
+        var args = SshTunnelCommandLine.BuildArguments(
+            "owner",
+            "smart-agent-new",
+            18789,
+            18789,
+            includeBrowserProxyForward: true,
+            sshPort: 22,
+            remoteHost: "10.200.0.20");
+
+        Assert.Equal("-o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o TCPKeepAlive=yes -N -L 18789:10.200.0.20:18789 -L 18791:10.200.0.20:18791 owner@smart-agent-new", args);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("  ")]
+    public void BuildArguments_BlankRemoteHostKeepsLoopback(string remoteHost)
+    {
+        var args = SshTunnelCommandLine.BuildArguments("scott", "mac-mini.local", 18789, 28789, false, 22, remoteHost);
+
+        Assert.Contains("-L 28789:127.0.0.1:18789 ", args);
+    }
+
+    [Theory]
+    [InlineData("-oProxyCommand=calc")]
+    [InlineData("host name")]
+    [InlineData("[::1]")]
+    [InlineData("host:22")]
+    public void BuildArguments_RejectsUnsafeRemoteHost(string remoteHost)
+    {
+        Assert.False(SshTunnelCommandLine.IsValidRemoteHost(remoteHost));
+        Assert.Throws<ArgumentException>(() =>
+            SshTunnelCommandLine.BuildArguments("scott", "mac-mini.local", 18789, 28789, false, 22, remoteHost));
+    }
+
+    [Fact]
     public void BuildArguments_CanUseCustomSshPort()
     {
         var args = SshTunnelCommandLine.BuildArguments(

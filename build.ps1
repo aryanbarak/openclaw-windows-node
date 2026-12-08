@@ -135,7 +135,6 @@ if ($buildDevMsix) {
 # Center, so they are incompatible with the dev identity and the local dev cert.
 $storeMsixRuntimeIdentifiers = @("win-x64", "win-arm64")
 if ($buildStoreMsix) {
-    throw "Smart-Agent Store MSIX packaging is not configured yet. Finalize the Partner Center package identity and publisher before using -Msix Store."
     if ($DevBuild) {
         throw "-Msix Store cannot be combined with -DevBuild. Store packages must use the release identity."
     }
@@ -661,7 +660,7 @@ if ($buildStoreMsix) {
             Write-Error "Store MSIX ($storeArchitecture) packaging failed: $($_.Exception.Message)"
             exit 1
         }
-        $storePackages += Join-Path $repoRoot "artifacts\msix\$storeArchitecture\OpenClaw-$storeArchitecture.msix"
+        $storePackages += Join-Path $repoRoot "artifacts\msix\$storeArchitecture\SmartAgent-$storeArchitecture.msix"
     }
 
     Write-Header "Store MSIX Packages"

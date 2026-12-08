@@ -2012,6 +2012,7 @@ public sealed partial class ConnectionPage : Page
         AddSshServerPortBox.Text = "";
         AddSshRemotePortBox.Text = "";
         AddSshLocalPortBox.Text = "";
+        AddSshRemoteHostBox.Text = "";
     }
 
     private void OnRemoteHelpClick(object sender, RoutedEventArgs e)
@@ -2474,6 +2475,7 @@ public sealed partial class ConnectionPage : Page
             AddSshServerPortBox.Text = rec.SshTunnel.SshPort.ToString();
             AddSshRemotePortBox.Text = rec.SshTunnel.RemotePort.ToString();
             AddSshLocalPortBox.Text = rec.SshTunnel.LocalPort.ToString();
+            AddSshRemoteHostBox.Text = rec.SshTunnel.RemoteHost;
         }
         ShowAddPane("direct");
         AddDirectItem.IsSelected = true;
@@ -2620,6 +2622,7 @@ public sealed partial class ConnectionPage : Page
             AddSshServerPortBox.Text = rec.SshTunnel.SshPort.ToString();
             AddSshRemotePortBox.Text = rec.SshTunnel.RemotePort.ToString();
             AddSshLocalPortBox.Text = rec.SshTunnel.LocalPort.ToString();
+            AddSshRemoteHostBox.Text = rec.SshTunnel.RemoteHost;
         }
         ShowAddPane("direct");
         AddDirectItem.IsSelected = true;
@@ -2929,6 +2932,14 @@ public sealed partial class ConnectionPage : Page
             error = LocalizationHelper.GetString("ConnectionPage_SshLocalPortInvalid");
             return false;
         }
+        var remoteHost = string.IsNullOrWhiteSpace(AddSshRemoteHostBox.Text)
+            ? SshTunnelCommandLine.DefaultRemoteHost
+            : AddSshRemoteHostBox.Text.Trim();
+        if (!SshTunnelCommandLine.IsValidRemoteHost(remoteHost))
+        {
+            error = LocalizationHelper.GetString("ConnectionPage_SshRemoteHostInvalid");
+            return false;
+        }
 
         var includeBrowserProxyForward = BrowserProxySshTunnelForwardPolicy.ShouldInclude(
             CurrentApp.Settings.NodeBrowserProxyEnabled,
@@ -2940,7 +2951,8 @@ public sealed partial class ConnectionPage : Page
             remotePort,
             localPort,
             IncludeBrowserProxyForward: includeBrowserProxyForward,
-            SshPort: sshPort);
+            SshPort: sshPort,
+            RemoteHost: remoteHost);
         return true;
     }
 

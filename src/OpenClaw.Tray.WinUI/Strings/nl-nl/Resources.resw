@@ -276,16 +276,16 @@
     <value>Sluiten</value>
   </data>
   <data name="WindowTitle_Settings" xml:space="preserve">
-    <value>Instellingen: Smart-Agent Tray</value>
+    <value>Instellingen: Smart-Agent</value>
   </data>
   <data name="WindowTitle_Status" xml:space="preserve">
-    <value>Status: Smart-Agent Tray</value>
+    <value>Status van Smart-Agent</value>
   </data>
   <data name="WindowTitle_ActivityStream" xml:space="preserve">
-    <value>Activiteitenstroom: Smart-Agent Tray</value>
+    <value>Activiteitenstroom: Smart-Agent</value>
   </data>
   <data name="WindowTitle_NotificationHistory" xml:space="preserve">
-    <value>Meldingsgeschiedenis: Smart-Agent Tray</value>
+    <value>Meldingsgeschiedenis: Smart-Agent</value>
   </data>
   <data name="WindowTitle_WebChat" xml:space="preserve">
     <value>Smart-Agent-chatgesprek</value>
@@ -309,7 +309,7 @@
     <value>Welkom bij Smart-Agent!</value>
   </data>
   <data name="Welcome_Description" xml:space="preserve">
-    <value>Smart-Agent Tray is je Windows-hulpprogramma voor Smart-Agent, de AI-gestuurde persoonlijke assistent.</value>
+    <value>Smart-Agent is je AI-gestuurde persoonlijke assistent voor Windows.</value>
   </data>
   <data name="Welcome_GettingStarted" xml:space="preserve">
     <value>Om te beginnen heb je het volgende nodig:</value>
@@ -2494,7 +2494,7 @@ Gebruik een van deze opties:
     <value>Spraak en audio</value>
   </data>
   <data name="VoiceSettingsPage_PageDescription.Text" xml:space="preserve">
-    <value>Configureer spraak-naar-tekst en spraakinteractie-instellingen. Alle spraakverwerking draait lokaal op uw apparaat.</value>
+    <value>Configureer spraak-naar-tekst en kies lokale verwerking of online transcriptie via OpenAI.</value>
   </data>
   <data name="VoiceSettingsPage_SttHeader.Text" xml:space="preserve">
     <value>Spraak-naar-tekst</value>
@@ -2531,6 +2531,9 @@ Gebruik een van deze opties:
   </data>
   <data name="VoiceSettingsPage_LangAuto.Content" xml:space="preserve">
     <value>Automatisch detecteren</value>
+  </data>
+  <data name="VoiceSettingsPage_LangFa.Content" xml:space="preserve">
+    <value>Perzisch</value>
   </data>
   <data name="VoiceSettingsPage_LangEn.Content" xml:space="preserve">
     <value>Engels</value>
@@ -3050,6 +3053,9 @@ Gebruik een van deze opties:
   </data>
   <data name="Chat_Composer_QueuedMessageFailed" xml:space="preserve">
     <value>Mislukt</value>
+  </data>
+  <data name="Chat_Timeline_Pending" xml:space="preserve">
+    <value>In afwachting</value>
   </data>
   <data name="Chat_Composer_QueuedMessageCancel" xml:space="preserve">
     <value>Bericht in wachtrij annuleren</value>
@@ -5661,6 +5667,12 @@ Controleer of de gateway actief is.</value>
   <data name="ConnectionPage_SshLocalPortInvalid" xml:space="preserve">
     <value>SSH-lokale poort moet 1–65535 zijn</value>
   </data>
+  <data name="ConnectionPage_SshRemoteHost.Header" xml:space="preserve">
+    <value>Externe host (op SSH-server)</value>
+  </data>
+  <data name="ConnectionPage_SshRemoteHostInvalid" xml:space="preserve">
+    <value>Het SSH-doorstuurdoel moet een hostnaam of IPv4-adres zijn</value>
+  </data>
   <data name="ConnectionPage_TunnelRestartTriggered" xml:space="preserve">
     <value>Herstart van tunnel geactiveerd.</value>
   </data>
@@ -7215,24 +7227,26 @@ Het binaire bestand wxc-exec is niet gevonden. {1} Als dit een ontwikkelaarsbuil
   <data name="Onboarding_AiSetup_InvalidInput" xml:space="preserve"><value>De provider heeft dit antwoord niet geaccepteerd. Controleer de huidige stap en probeer opnieuw.</value></data>
   <data name="Onboarding_NativeConnection_Title" xml:space="preserve"><value>Verbinding maken met een Gateway</value></data>
   <data name="Onboarding_NativeConnection_Description" xml:space="preserve"><value>Controleer de verbinding zonder op te slaan. Volgende controleert opnieuw en slaat deze Gateway op voordat u de toegang van deze pc bekijkt.</value></data>
-  <data name="Onboarding_Native_Address" xml:space="preserve"><value>Gateway-adres</value></data>
-  <data name="Onboarding_Native_Code" xml:space="preserve"><value>Installatiecode</value></data>
-  <data name="Onboarding_Native_Token" xml:space="preserve"><value>Gedeeld Token (in plaats van een installatiecode)</value></data>
-  <data name="Onboarding_Native_Ssh" xml:space="preserve"><value>SSH-tunnel</value></data>
-  <data name="Onboarding_Native_SshDescription" xml:space="preserve"><value>Optioneel. Gebruikt uw bestaande OpenSSH-sleutels en configuratie. Behoud het Gateway-adres uit uw opgeslagen verbinding of installatiecode. De externe Gateway-poort wordt doorgestuurd vanaf de SSH-host.</value></data>
-  <data name="Onboarding_Native_SshEnabled" xml:space="preserve"><value>Een SSH-tunnel gebruiken</value></data>
-  <data name="Onboarding_Native_SshHost" xml:space="preserve"><value>SSH-host</value></data>
-  <data name="Onboarding_Native_SshUser" xml:space="preserve"><value>SSH-gebruiker</value></data>
-  <data name="Onboarding_Native_SshPort" xml:space="preserve"><value>SSH-poort</value></data>
-  <data name="Onboarding_Native_RemotePort" xml:space="preserve"><value>Externe Gateway-poort</value></data>
-  <data name="Onboarding_Native_LocalPort" xml:space="preserve"><value>Lokale tunnelpoort</value></data>
+  <data name="Onboarding_NativeConnection_Address" xml:space="preserve"><value>Gateway-adres</value></data>
+  <data name="Onboarding_NativeConnection_Code" xml:space="preserve"><value>Installatiecode</value></data>
+  <data name="Onboarding_NativeConnection_Token" xml:space="preserve"><value>Gedeeld Token (in plaats van een installatiecode)</value></data>
+  <data name="Onboarding_NativeConnection_Ssh" xml:space="preserve"><value>SSH-tunnel</value></data>
+  <data name="Onboarding_NativeConnection_SshDescription" xml:space="preserve"><value>Optioneel. Gebruikt uw bestaande OpenSSH-sleutels en configuratie. Behoud het Gateway-adres uit uw opgeslagen verbinding of installatiecode. De externe Gateway-poort wordt doorgestuurd vanaf de SSH-host.</value></data>
+  <data name="Onboarding_NativeConnection_SshEnabled" xml:space="preserve"><value>Een SSH-tunnel gebruiken</value></data>
+  <data name="Onboarding_NativeConnection_SshHost" xml:space="preserve"><value>SSH-host</value></data>
+  <data name="Onboarding_NativeConnection_SshUser" xml:space="preserve"><value>SSH-gebruiker</value></data>
+  <data name="Onboarding_NativeConnection_SshPort" xml:space="preserve"><value>SSH-poort</value></data>
+  <data name="Onboarding_NativeConnection_RemotePort" xml:space="preserve"><value>Externe Gateway-poort</value></data>
+  <data name="Onboarding_NativeConnection_LocalPort" xml:space="preserve"><value>Lokale tunnelpoort</value></data>
   <data name="Onboarding_NativeConnection_Back" xml:space="preserve"><value>Terug</value></data>
-  <data name="Onboarding_Native_Check" xml:space="preserve"><value>Verbinding controleren</value></data>
-  <data name="Onboarding_Native_Next" xml:space="preserve"><value>Volgende</value></data>
+  <data name="Onboarding_NativeConnection_Check" xml:space="preserve"><value>Verbinding controleren</value></data>
+  <data name="Onboarding_NativeConnection_Next" xml:space="preserve"><value>Volgende</value></data>
   <data name="Onboarding_NativeConnection_Cancel" xml:space="preserve"><value>Annuleren</value></data>
   <data name="Onboarding_Native_Checking" xml:space="preserve"><value>Het geïnstalleerde Gateway-pakket en de uitvoeringsaliassen controleren...</value></data>
-  <data name="Onboarding_Native_Checked" xml:space="preserve"><value>Verbinding gecontroleerd. Er is niets opgeslagen. Volgende controleert opnieuw en slaat deze Gateway op.</value></data>
-  <data name="Onboarding_Native_Failed" xml:space="preserve"><value>Het resultaat van de verbinding kon niet worden bevestigd. Controleer de actieve Gateway in Companion Settings voordat u doorgaat.</value></data>
+  <data name="Onboarding_NativeConnection_Checking" xml:space="preserve"><value>De verbinding met de Gateway controleren...</value></data>
+  <data name="Onboarding_NativeConnection_Cancelled" xml:space="preserve"><value>Verbindingspoging geannuleerd.</value></data>
+  <data name="Onboarding_NativeConnection_Checked" xml:space="preserve"><value>Verbinding gecontroleerd. Er is niets opgeslagen. Volgende controleert opnieuw en slaat deze Gateway op.</value></data>
+  <data name="Onboarding_NativeConnection_Failed" xml:space="preserve"><value>Het resultaat van de verbinding kon niet worden bevestigd. Controleer de actieve Gateway in Companion Settings voordat u doorgaat.</value></data>
   <data name="Onboarding_V2_AlternativesTitle.Text" xml:space="preserve"><value>Kies een andere instelroute</value></data>
   <data name="Onboarding_V2_ExistingRoute.Header" xml:space="preserve"><value>Bestaande Gateway</value></data>
   <data name="Onboarding_V2_ExistingRoute.Description" xml:space="preserve"><value>Gebruik een opgeslagen of bestaande verbinding. Geen WSL-installatie.</value></data>
@@ -7795,7 +7809,7 @@ Uw instellingen, gateway, bestanden en modellen blijven op hun plaats.</value>
   <data name="WorkspaceShell_Sandbox" xml:space="preserve"><value>Sandbox</value></data>
   <data name="WorkspaceShell_Debug" xml:space="preserve"><value>Diagnostics</value></data>
   <data name="WorkspaceShell_Settings" xml:space="preserve"><value>Settings</value></data>
-  <data name="WorkspaceShell_About" xml:space="preserve"><value>About Smart-Agent</value></data>
+  <data name="WorkspaceShell_About" xml:space="preserve"><value>Over Smart-Agent</value></data>
   <data name="WorkspaceShell_AgentsDescription" xml:space="preserve"><value>Your gateway agents and their recent conversations.</value></data>
   <data name="WorkspaceShell_AgentDetailDescription" xml:space="preserve"><value>Agent workspace and recent work.</value></data>
   <data name="WorkspaceShell_WriterDetailDescription" xml:space="preserve"><value>Agent workspace and recent work.</value></data>
@@ -7820,6 +7834,44 @@ Uw instellingen, gateway, bestanden en modellen blijven op hun plaats.</value>
   <data name="WorkspaceShell_SessionUnsupported" xml:space="preserve"><value>This gateway does not support creating sessions. Update the gateway to use this action.</value></data>
   <data name="WorkspaceShell_TrayUnavailable" xml:space="preserve"><value>The Windows tray menu is not available.</value></data>
   <data name="WorkspaceShell_LinkFailed" xml:space="preserve"><value>Windows could not open the link.</value></data>
+  <data name="WorkspaceShell_SessionMenu_LastActiveFormat" xml:space="preserve"><value>Last active {0}</value></data>
+  <data name="WorkspaceShell_SessionMenu_Pin" xml:space="preserve"><value>Pin session</value></data>
+  <data name="WorkspaceShell_SessionMenu_Unpin" xml:space="preserve"><value>Unpin session</value></data>
+  <data name="WorkspaceShell_SessionMenu_Rename" xml:space="preserve"><value>Rename…</value></data>
+  <data name="WorkspaceShell_SessionMenu_MarkUnread" xml:space="preserve"><value>Mark as unread</value></data>
+  <data name="WorkspaceShell_SessionMenu_MarkRead" xml:space="preserve"><value>Mark as read</value></data>
+  <data name="WorkspaceShell_SessionMenu_Archive" xml:space="preserve"><value>Archive session</value></data>
+  <data name="WorkspaceShell_SessionMenu_Unarchive" xml:space="preserve"><value>Unarchive session</value></data>
+  <data name="WorkspaceShell_SessionMenu_Fork" xml:space="preserve"><value>Fork conversation</value></data>
+  <data name="WorkspaceShell_SessionMenu_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="WorkspaceShell_SessionMenu_CopyKey" xml:space="preserve"><value>Copy session key</value></data>
+  <data name="WorkspaceShell_SessionMenu_CopyId" xml:space="preserve"><value>Copy session ID</value></data>
+  <data name="WorkspaceShell_SessionMenu_CopyMarkdown" xml:space="preserve"><value>Copy as Markdown</value></data>
+  <data name="WorkspaceShell_SessionMenu_Reset" xml:space="preserve"><value>Reset session…</value></data>
+  <data name="WorkspaceShell_SessionMenu_Compact" xml:space="preserve"><value>Compact session…</value></data>
+  <data name="WorkspaceShell_SessionMenu_Export" xml:space="preserve"><value>Export transcript…</value></data>
+  <data name="WorkspaceShell_SessionMenu_Delete" xml:space="preserve"><value>Delete…</value></data>
+  <data name="WorkspaceShell_SessionRename_Title" xml:space="preserve"><value>Rename session</value></data>
+  <data name="WorkspaceShell_SessionRename_Body" xml:space="preserve"><value>Leave blank to use the default title.</value></data>
+  <data name="WorkspaceShell_SessionRename_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="WorkspaceShell_SessionPinned" xml:space="preserve"><value>Pinned</value></data>
+  <data name="WorkspaceShell_SessionUnread" xml:space="preserve"><value>Unread</value></data>
+  <data name="WorkspaceShell_SessionWorking" xml:space="preserve"><value>Working</value></data>
+  <data name="SessionsPage_Archived" xml:space="preserve"><value>Gearchiveerd</value></data>
+  <data name="SessionsPage_ArchivedEmpty" xml:space="preserve"><value>Geen gearchiveerde sessies.</value></data>
+  <data name="SessionsPage_ArchivedUnavailable" xml:space="preserve"><value>Gearchiveerde sessies zijn niet beschikbaar op deze gateway.</value></data>
+  <data name="SessionsPage_Unarchive" xml:space="preserve"><value>Sessie uit archief halen</value></data>
+  <data name="WorkspaceShell_SessionActionFailed" xml:space="preserve"><value>The gateway didn't accept the request. Try again.</value></data>
+  <data name="WorkspaceShell_SessionConnectionChanged" xml:space="preserve"><value>The Gateway connection changed. Refresh sessions to check the outcome before trying again.</value></data>
+  <data name="WorkspaceShell_SessionActionTimedOut" xml:space="preserve"><value>The Gateway did not respond in time. The outcome is unknown. Refresh the session before trying again.</value></data>
+  <data name="WorkspaceShell_SelectConversation.Text" xml:space="preserve"><value>Select a conversation or create a new one to start chatting.</value></data>
+  <data name="WorkspaceShell_ForkFailed" xml:space="preserve"><value>The gateway could not fork this conversation.</value></data>
+  <data name="WorkspaceShell_ForkUnsupported" xml:space="preserve"><value>This gateway does not support forking conversations. Update the gateway to use this action.</value></data>
+  <data name="WorkspaceShell_CopyFailed" xml:space="preserve"><value>Windows could not copy to the clipboard.</value></data>
+  <data name="WorkspaceShell_CopyEmpty" xml:space="preserve"><value>This session has no messages to copy.</value></data>
+  <data name="WorkspaceShell_HistoryUnsupported" xml:space="preserve"><value>This gateway does not support reading transcripts. Update the gateway to use this action.</value></data>
+  <data name="WorkspaceShell_ExportEmpty" xml:space="preserve"><value>This session has no transcript yet.</value></data>
+  <data name="WorkspaceShell_ExportDone" xml:space="preserve"><value>Saved {0} messages to {1}.</value></data>
   <data name="WorkspaceShell_AgentsEmpty" xml:space="preserve"><value>Connect and refresh to load agents. Manage agent configuration in the companion.</value></data>
   <data name="WorkspaceShell_SelectAgentFirst" xml:space="preserve"><value>Select an agent from the Agents page to view its details.</value></data>
   <data name="WorkspaceShell_AgentSummary" xml:space="preserve"><value>{0} · {1} conversations</value></data>
@@ -7843,7 +7895,7 @@ Uw instellingen, gateway, bestanden en modellen blijven op hun plaats.</value>
   <data name="WorkspaceShell_NoNativeWorkflow" xml:space="preserve"><value>The current gateway client does not expose this workflow. Check your gateway dashboard for supported extensions.</value></data>
   <data name="WorkspaceShell_NoActivity" xml:space="preserve"><value>No recent activity</value></data>
   <data name="WorkspaceShell_ActivityEmpty" xml:space="preserve"><value>Agent events will appear here as the connected gateway sends them.</value></data>
-  <data name="WorkspaceShell_CompanionApp" xml:space="preserve"><value>Smart-Agent Windows companion</value></data>
+  <data name="WorkspaceShell_CompanionApp" xml:space="preserve"><value>Smart-Agent Windows-companion</value></data>
   <data name="WorkspaceShell_OpenChat" xml:space="preserve"><value>Open chat</value></data>
   <data name="WorkspaceShell_Details" xml:space="preserve"><value>View details</value></data>
   <data name="WorkspaceShell_AgentSettings" xml:space="preserve"><value>Agent settings</value></data>
@@ -7896,4 +7948,25 @@ Uw instellingen, gateway, bestanden en modellen blijven op hun plaats.</value>
   <data name="Onboarding_AiSetup_LocalOwnershipInvalid" xml:space="preserve"><value>Het opgeslagen eigendom van lokale AI, het model of de gatewayconfiguratie komt niet meer overeen. Controleer in het oorspronkelijke Companion-profiel de oorspronkelijke gateway en de modelinstellingen, inclusief gewijzigde vermeldingen in de lijst met toegestane modellen. Bewaar het eigendomsbewijs; kopieer geen referenties en vervang de provider niet.</value></data>
   <data name="Onboarding_AiSetup_LocalOwnershipUnavailable" xml:space="preserve"><value>Het eigendom of de configuratie van de oorspronkelijke gateway kon niet worden gecontroleerd. Verbind deze gateway opnieuw en controleer nogmaals. Er is niets gewijzigd.</value></data>
   <data name="Onboarding_AiSetup_LocalOwnershipFiles" xml:space="preserve"><value>De bestanden van de beheerde lokale AI-installatie moeten worden hersteld. Stop de runtime in de instellingen voor lokale AI en los de route naar de oorspronkelijke gateway op voordat u bestanden herstelt. Bewaar het eigendomsbewijs.</value></data>
+  <data name="ChatPage_SetupUnavailable" xml:space="preserve">
+    <value>De Gateway die tijdens de installatie is geverifieerd, is niet verbonden. Controleer Verbinding of controleer opnieuw wanneer deze beschikbaar is.</value>
+  </data>
+  <data name="ChatPage_SetupAuthorityUnconfirmed" xml:space="preserve">
+    <value>De Gateway en agent die tijdens de installatie zijn geverifieerd, konden niet worden bevestigd. Open Verbinding om ze te controleren.</value>
+  </data>
+  <data name="ChatPage_SetupRenderingFailed" xml:space="preserve">
+    <value>Chat kon niet worden weergegeven. Controleer opnieuw. Open Diagnostiek als het probleem aanhoudt.</value>
+  </data>
+  <data name="ChatPage_SetupCheckAgain.Content" xml:space="preserve">
+    <value>Opnieuw controleren</value>
+  </data>
+  <data name="VoiceSettingsPage_SttProviderCombo.Header" xml:space="preserve"><value>Spraakherkenning</value></data>
+  <data name="VoiceSettingsPage_SttProviderLocal.Content" xml:space="preserve"><value>Lokale Whisper (privé, offline)</value></data>
+  <data name="VoiceSettingsPage_SttProviderOpenAi.Content" xml:space="preserve"><value>OpenAI (online, hogere nauwkeurigheid)</value></data>
+  <data name="VoiceSettingsPage_OpenAiApiKeyBox.Header" xml:space="preserve"><value>OpenAI API-sleutel</value></data>
+  <data name="VoiceSettingsPage_OpenAiModelText.Text" xml:space="preserve"><value>Model: gpt-transcribe. Opgenomen spraak wordt alleen naar OpenAI verzonden wanneer deze provider is geselecteerd. De API-sleutel wordt beschermd met Windows DPAPI.</value></data>
+  <data name="VoiceSettingsPage_OpenAiFallbackText.Text" xml:space="preserve"><value>Als de online aanvraag mislukt, wordt automatisch een gedownload lokaal Whisper-model gebruikt.</value></data>
+  <data name="VoiceSettingsPage_OpenAiReady" xml:space="preserve"><value>OpenAI online spraakherkenning is gereed.</value></data>
+  <data name="VoiceSettingsPage_OpenAiKeyRequired" xml:space="preserve"><value>Voer een OpenAI API-sleutel in om online spraakherkenning in te schakelen.</value></data>
+  <data name="VoiceSettingsPage_LocalRequirement" xml:space="preserve"><value>Spraakinvoer is pas klaar nadat ten minste één spraakmodel is gedownload.</value></data>
 </root>

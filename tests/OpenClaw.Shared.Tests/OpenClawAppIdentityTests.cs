@@ -79,6 +79,10 @@ public sealed class OpenClawAppIdentityTests
     }
 
     [Fact]
+    public void DefaultRemoteGateway_UsesSmartAgentSecureEndpoint() =>
+        Assert.Equal("wss://agent.smartaryn.com", OpenClawAppIdentity.DefaultRemoteGatewayUrl);
+
+    [Fact]
     public void ResolveRoamingDataDirectory_DefaultsToReleaseProfile()
     {
         var root = Path.Combine(Path.GetTempPath(), "openclaw-appdata");

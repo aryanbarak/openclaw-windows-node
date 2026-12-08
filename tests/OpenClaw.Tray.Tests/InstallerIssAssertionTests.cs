@@ -381,9 +381,11 @@ public sealed class InstallerIssAssertionTests
         Assert.Contains(@"<AppxManifest Remove=""@(AppxManifest)"" />", project);
         Assert.DoesNotContain("PatchDevAppxManifestIdentity", project);
         Assert.Contains("Version=\"0.0.0.0\"", manifest);
-        Assert.Contains("Name=\"OpenClawFoundation.OpenClaw\"", manifest);
-        Assert.Contains("<uap:Protocol Name=\"openclaw\">", manifest);
-        Assert.DoesNotContain("SmartAgent.Companion.Dev", manifest);
+        Assert.Contains("Name=\"AryanBarakzai.Smart-Agent\"", manifest);
+        Assert.Contains("Publisher=\"CN=C364B4A9-3399-4961-B2B4-36D29AC552C3\"", manifest);
+        Assert.Contains("<PublisherDisplayName>Aryan Barakzai</PublisherDisplayName>", manifest);
+        Assert.Contains("<uap:Protocol Name=\"smartagent\">", manifest);
+        Assert.DoesNotContain("OpenClawFoundation.OpenClaw.Dev", manifest);
     }
 
     [Fact]

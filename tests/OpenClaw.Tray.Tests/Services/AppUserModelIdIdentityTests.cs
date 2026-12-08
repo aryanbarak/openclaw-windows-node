@@ -49,6 +49,13 @@ public sealed class AppUserModelIdIdentityTests
     }
 
     [Fact]
+    public void ManagedWslGateway_UsesSmartAgentOwnedReleasePort()
+    {
+        Assert.Equal(18889, AppIdentity.SetupGatewayPort);
+        Assert.Equal("ws://127.0.0.1:18889", AppIdentity.SetupGatewayUrl);
+    }
+
+    [Fact]
     public void AppUserModelId_IsIndependentOfMsixPackageIdentity()
     {
         // installer.iss bakes this AUMID into the Start menu shortcut of every unpackaged

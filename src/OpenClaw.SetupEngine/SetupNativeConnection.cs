@@ -70,7 +70,7 @@ public static class SetupNativeConnectionInputResolver
 
         if (request.SshTunnel is { } tunnel)
             _ = SshTunnelCommandLine.BuildArguments(tunnel.User, tunnel.Host, tunnel.RemotePort,
-                tunnel.LocalPort, tunnel.IncludeBrowserProxyForward, tunnel.SshPort);
+                tunnel.LocalPort, tunnel.IncludeBrowserProxyForward, tunnel.SshPort, tunnel.RemoteHost);
 
         return new(GatewayUrlHelper.NormalizeForWebSocket(url),
             string.IsNullOrWhiteSpace(request.SharedToken) ? null : request.SharedToken.Trim(),

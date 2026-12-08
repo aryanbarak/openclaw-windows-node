@@ -301,22 +301,22 @@
   <!-- ==================== Runtime strings (C# code) ==================== -->
   <!-- Window titles -->
   <data name="WindowTitle_Settings" xml:space="preserve">
-    <value>Configurações: Smart-Agent Tray</value>
+    <value>Configurações: Smart-Agent</value>
   </data>
   <data name="WindowTitle_Status" xml:space="preserve">
-    <value>Status: Bandeja do Smart-Agent</value>
+    <value>Status do Smart-Agent</value>
   </data>
   <data name="WindowTitle_ActivityStream" xml:space="preserve">
-    <value>Fluxo de atividade: Smart-Agent Tray</value>
+    <value>Fluxo de atividade: Smart-Agent</value>
   </data>
   <data name="WindowTitle_NotificationHistory" xml:space="preserve">
-    <value>Histórico de notificações: Smart-Agent Tray</value>
+    <value>Histórico de notificações: Smart-Agent</value>
   </data>
   <data name="WindowTitle_WebChat" xml:space="preserve">
     <value>Chat do Smart-Agent</value>
   </data>
   <data name="WindowTitle_Welcome" xml:space="preserve">
-    <value>Bem vindo ao Smart-Agent</value>
+    <value>Bem-vindo ao Smart-Agent</value>
   </data>
   <data name="WindowTitle_Update" xml:space="preserve">
     <value>Atualização do Smart-Agent</value>
@@ -336,7 +336,7 @@
     <value>Bem-vindo ao Smart-Agent!</value>
   </data>
   <data name="Welcome_Description" xml:space="preserve">
-    <value>O Smart-Agent Tray é seu aplicativo complementar para Windows do Smart-Agent, o assistente pessoal com tecnologia de IA.</value>
+    <value>O Smart-Agent é seu assistente pessoal com tecnologia de IA para Windows.</value>
   </data>
   <data name="Welcome_GettingStarted" xml:space="preserve">
     <value>Para começar, você precisará de:</value>
@@ -2540,7 +2540,7 @@ Use uma destas opções:
     <value>Voz e Áudio</value>
   </data>
   <data name="VoiceSettingsPage_PageDescription.Text" xml:space="preserve">
-    <value>Configure as opções de conversão de fala em texto e interação por voz. Todo o processamento de fala é executado localmente no seu dispositivo.</value>
+    <value>Configure a conversão de fala em texto e escolha processamento local ou transcrição online pela OpenAI.</value>
   </data>
   <data name="VoiceSettingsPage_SttHeader.Text" xml:space="preserve">
     <value>Fala em Texto</value>
@@ -2577,6 +2577,9 @@ Use uma destas opções:
   </data>
   <data name="VoiceSettingsPage_LangAuto.Content" xml:space="preserve">
     <value>Detecção automática</value>
+  </data>
+  <data name="VoiceSettingsPage_LangFa.Content" xml:space="preserve">
+    <value>Persa</value>
   </data>
   <data name="VoiceSettingsPage_LangEn.Content" xml:space="preserve">
     <value>Inglês</value>
@@ -3069,6 +3072,9 @@ Use uma destas opções:
   </data>
   <data name="Chat_Composer_QueuedMessageFailed" xml:space="preserve">
     <value>Falhou</value>
+  </data>
+  <data name="Chat_Timeline_Pending" xml:space="preserve">
+    <value>Pendente</value>
   </data>
   <data name="Chat_Composer_QueuedMessageCancel" xml:space="preserve">
     <value>Cancelar mensagem em fila</value>
@@ -5639,6 +5645,12 @@ Certifique-se de que o Gateway está em execução.</value>
   <data name="ConnectionPage_SshLocalPortInvalid" xml:space="preserve">
     <value>A porta local SSH deve estar entre 1 e 65535</value>
   </data>
+  <data name="ConnectionPage_SshRemoteHost.Header" xml:space="preserve">
+    <value>Host remoto (no servidor SSH)</value>
+  </data>
+  <data name="ConnectionPage_SshRemoteHostInvalid" xml:space="preserve">
+    <value>O destino de encaminhamento SSH deve ser um nome de host ou endereço IPv4</value>
+  </data>
   <data name="ConnectionPage_TunnelRestartTriggered" xml:space="preserve">
     <value>Reinício do túnel acionado.</value>
   </data>
@@ -7269,24 +7281,26 @@ O binário wxc-exec não pôde ser localizado. {1} Se esta for uma build de dese
   <data name="Onboarding_AiSetup_InvalidInput" xml:space="preserve"><value>O provedor não aceitou esta resposta. Revise a etapa atual e tente novamente.</value></data>
   <data name="Onboarding_NativeConnection_Title" xml:space="preserve"><value>Conectar a um Gateway</value></data>
   <data name="Onboarding_NativeConnection_Description" xml:space="preserve"><value>Verifique a conexão sem salvar. Avançar verifica novamente e salva este Gateway antes de revisar o acesso deste PC.</value></data>
-  <data name="Onboarding_Native_Address" xml:space="preserve"><value>Endereço do Gateway</value></data>
-  <data name="Onboarding_Native_Code" xml:space="preserve"><value>Código de configuração</value></data>
-  <data name="Onboarding_Native_Token" xml:space="preserve"><value>Token compartilhado (em vez de um código)</value></data>
-  <data name="Onboarding_Native_Ssh" xml:space="preserve"><value>Túnel SSH</value></data>
-  <data name="Onboarding_Native_SshDescription" xml:space="preserve"><value>Opcional. Usa suas chaves e configurações existentes do OpenSSH. Mantenha o endereço do Gateway da conexão salva ou do código de configuração. A porta remota do Gateway é encaminhada a partir do host SSH.</value></data>
-  <data name="Onboarding_Native_SshEnabled" xml:space="preserve"><value>Usar um túnel SSH</value></data>
-  <data name="Onboarding_Native_SshHost" xml:space="preserve"><value>Host SSH</value></data>
-  <data name="Onboarding_Native_SshUser" xml:space="preserve"><value>Usuário SSH</value></data>
-  <data name="Onboarding_Native_SshPort" xml:space="preserve"><value>Porta SSH</value></data>
-  <data name="Onboarding_Native_RemotePort" xml:space="preserve"><value>Porta remota do Gateway</value></data>
-  <data name="Onboarding_Native_LocalPort" xml:space="preserve"><value>Porta local do túnel</value></data>
+  <data name="Onboarding_NativeConnection_Address" xml:space="preserve"><value>Endereço do Gateway</value></data>
+  <data name="Onboarding_NativeConnection_Code" xml:space="preserve"><value>Código de configuração</value></data>
+  <data name="Onboarding_NativeConnection_Token" xml:space="preserve"><value>Token compartilhado (em vez de um código)</value></data>
+  <data name="Onboarding_NativeConnection_Ssh" xml:space="preserve"><value>Túnel SSH</value></data>
+  <data name="Onboarding_NativeConnection_SshDescription" xml:space="preserve"><value>Opcional. Usa suas chaves e configurações existentes do OpenSSH. Mantenha o endereço do Gateway da conexão salva ou do código de configuração. A porta remota do Gateway é encaminhada a partir do host SSH.</value></data>
+  <data name="Onboarding_NativeConnection_SshEnabled" xml:space="preserve"><value>Usar um túnel SSH</value></data>
+  <data name="Onboarding_NativeConnection_SshHost" xml:space="preserve"><value>Host SSH</value></data>
+  <data name="Onboarding_NativeConnection_SshUser" xml:space="preserve"><value>Usuário SSH</value></data>
+  <data name="Onboarding_NativeConnection_SshPort" xml:space="preserve"><value>Porta SSH</value></data>
+  <data name="Onboarding_NativeConnection_RemotePort" xml:space="preserve"><value>Porta remota do Gateway</value></data>
+  <data name="Onboarding_NativeConnection_LocalPort" xml:space="preserve"><value>Porta local do túnel</value></data>
   <data name="Onboarding_NativeConnection_Back" xml:space="preserve"><value>Voltar</value></data>
-  <data name="Onboarding_Native_Check" xml:space="preserve"><value>Verificar conexão</value></data>
-  <data name="Onboarding_Native_Next" xml:space="preserve"><value>Avançar</value></data>
+  <data name="Onboarding_NativeConnection_Check" xml:space="preserve"><value>Verificar conexão</value></data>
+  <data name="Onboarding_NativeConnection_Next" xml:space="preserve"><value>Avançar</value></data>
   <data name="Onboarding_NativeConnection_Cancel" xml:space="preserve"><value>Cancelar</value></data>
   <data name="Onboarding_Native_Checking" xml:space="preserve"><value>Verificando o pacote Gateway instalado e seus aliases de execução...</value></data>
-  <data name="Onboarding_Native_Checked" xml:space="preserve"><value>Conexão verificada. Nada foi salvo. Avançar verificará novamente e salvará este Gateway.</value></data>
-  <data name="Onboarding_Native_Failed" xml:space="preserve"><value>Não foi possível confirmar o resultado da conexão. Revise o Gateway ativo em Companion Settings antes de continuar.</value></data>
+  <data name="Onboarding_NativeConnection_Checking" xml:space="preserve"><value>Verificando a conexão com o Gateway...</value></data>
+  <data name="Onboarding_NativeConnection_Cancelled" xml:space="preserve"><value>Tentativa de conexão cancelada.</value></data>
+  <data name="Onboarding_NativeConnection_Checked" xml:space="preserve"><value>Conexão verificada. Nada foi salvo. Avançar verificará novamente e salvará este Gateway.</value></data>
+  <data name="Onboarding_NativeConnection_Failed" xml:space="preserve"><value>Não foi possível confirmar o resultado da conexão. Revise o Gateway ativo em Companion Settings antes de continuar.</value></data>
   <data name="Onboarding_V2_AlternativesTitle.Text" xml:space="preserve"><value>Escolha outra forma de configuração</value></data>
   <data name="Onboarding_V2_ExistingRoute.Header" xml:space="preserve"><value>Gateway existente</value></data>
   <data name="Onboarding_V2_ExistingRoute.Description" xml:space="preserve"><value>Use uma conexão salva ou existente. Sem instalação do WSL.</value></data>
@@ -7849,7 +7863,7 @@ Suas configurações, gateway, arquivos e modelos permanecem onde estão.</value
   <data name="WorkspaceShell_Sandbox" xml:space="preserve"><value>Sandbox</value></data>
   <data name="WorkspaceShell_Debug" xml:space="preserve"><value>Diagnostics</value></data>
   <data name="WorkspaceShell_Settings" xml:space="preserve"><value>Settings</value></data>
-  <data name="WorkspaceShell_About" xml:space="preserve"><value>About Smart-Agent</value></data>
+  <data name="WorkspaceShell_About" xml:space="preserve"><value>Sobre o Smart-Agent</value></data>
   <data name="WorkspaceShell_AgentsDescription" xml:space="preserve"><value>Your gateway agents and their recent conversations.</value></data>
   <data name="WorkspaceShell_AgentDetailDescription" xml:space="preserve"><value>Agent workspace and recent work.</value></data>
   <data name="WorkspaceShell_WriterDetailDescription" xml:space="preserve"><value>Agent workspace and recent work.</value></data>
@@ -7874,6 +7888,44 @@ Suas configurações, gateway, arquivos e modelos permanecem onde estão.</value
   <data name="WorkspaceShell_SessionUnsupported" xml:space="preserve"><value>This gateway does not support creating sessions. Update the gateway to use this action.</value></data>
   <data name="WorkspaceShell_TrayUnavailable" xml:space="preserve"><value>The Windows tray menu is not available.</value></data>
   <data name="WorkspaceShell_LinkFailed" xml:space="preserve"><value>Windows could not open the link.</value></data>
+  <data name="WorkspaceShell_SessionMenu_LastActiveFormat" xml:space="preserve"><value>Last active {0}</value></data>
+  <data name="WorkspaceShell_SessionMenu_Pin" xml:space="preserve"><value>Pin session</value></data>
+  <data name="WorkspaceShell_SessionMenu_Unpin" xml:space="preserve"><value>Unpin session</value></data>
+  <data name="WorkspaceShell_SessionMenu_Rename" xml:space="preserve"><value>Rename…</value></data>
+  <data name="WorkspaceShell_SessionMenu_MarkUnread" xml:space="preserve"><value>Mark as unread</value></data>
+  <data name="WorkspaceShell_SessionMenu_MarkRead" xml:space="preserve"><value>Mark as read</value></data>
+  <data name="WorkspaceShell_SessionMenu_Archive" xml:space="preserve"><value>Archive session</value></data>
+  <data name="WorkspaceShell_SessionMenu_Unarchive" xml:space="preserve"><value>Unarchive session</value></data>
+  <data name="WorkspaceShell_SessionMenu_Fork" xml:space="preserve"><value>Fork conversation</value></data>
+  <data name="WorkspaceShell_SessionMenu_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="WorkspaceShell_SessionMenu_CopyKey" xml:space="preserve"><value>Copy session key</value></data>
+  <data name="WorkspaceShell_SessionMenu_CopyId" xml:space="preserve"><value>Copy session ID</value></data>
+  <data name="WorkspaceShell_SessionMenu_CopyMarkdown" xml:space="preserve"><value>Copy as Markdown</value></data>
+  <data name="WorkspaceShell_SessionMenu_Reset" xml:space="preserve"><value>Reset session…</value></data>
+  <data name="WorkspaceShell_SessionMenu_Compact" xml:space="preserve"><value>Compact session…</value></data>
+  <data name="WorkspaceShell_SessionMenu_Export" xml:space="preserve"><value>Export transcript…</value></data>
+  <data name="WorkspaceShell_SessionMenu_Delete" xml:space="preserve"><value>Delete…</value></data>
+  <data name="WorkspaceShell_SessionRename_Title" xml:space="preserve"><value>Rename session</value></data>
+  <data name="WorkspaceShell_SessionRename_Body" xml:space="preserve"><value>Leave blank to use the default title.</value></data>
+  <data name="WorkspaceShell_SessionRename_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="WorkspaceShell_SessionPinned" xml:space="preserve"><value>Pinned</value></data>
+  <data name="WorkspaceShell_SessionUnread" xml:space="preserve"><value>Unread</value></data>
+  <data name="WorkspaceShell_SessionWorking" xml:space="preserve"><value>Working</value></data>
+  <data name="SessionsPage_Archived" xml:space="preserve"><value>Arquivadas</value></data>
+  <data name="SessionsPage_ArchivedEmpty" xml:space="preserve"><value>Nenhuma sessão arquivada.</value></data>
+  <data name="SessionsPage_ArchivedUnavailable" xml:space="preserve"><value>As sessões arquivadas não estão disponíveis neste Gateway.</value></data>
+  <data name="SessionsPage_Unarchive" xml:space="preserve"><value>Desarquivar sessão</value></data>
+  <data name="WorkspaceShell_SessionActionFailed" xml:space="preserve"><value>The gateway didn't accept the request. Try again.</value></data>
+  <data name="WorkspaceShell_SessionConnectionChanged" xml:space="preserve"><value>The Gateway connection changed. Refresh sessions to check the outcome before trying again.</value></data>
+  <data name="WorkspaceShell_SessionActionTimedOut" xml:space="preserve"><value>The Gateway did not respond in time. The outcome is unknown. Refresh the session before trying again.</value></data>
+  <data name="WorkspaceShell_SelectConversation.Text" xml:space="preserve"><value>Select a conversation or create a new one to start chatting.</value></data>
+  <data name="WorkspaceShell_ForkFailed" xml:space="preserve"><value>The gateway could not fork this conversation.</value></data>
+  <data name="WorkspaceShell_ForkUnsupported" xml:space="preserve"><value>This gateway does not support forking conversations. Update the gateway to use this action.</value></data>
+  <data name="WorkspaceShell_CopyFailed" xml:space="preserve"><value>Windows could not copy to the clipboard.</value></data>
+  <data name="WorkspaceShell_CopyEmpty" xml:space="preserve"><value>This session has no messages to copy.</value></data>
+  <data name="WorkspaceShell_HistoryUnsupported" xml:space="preserve"><value>This gateway does not support reading transcripts. Update the gateway to use this action.</value></data>
+  <data name="WorkspaceShell_ExportEmpty" xml:space="preserve"><value>This session has no transcript yet.</value></data>
+  <data name="WorkspaceShell_ExportDone" xml:space="preserve"><value>Saved {0} messages to {1}.</value></data>
   <data name="WorkspaceShell_AgentsEmpty" xml:space="preserve"><value>Connect and refresh to load agents. Manage agent configuration in the companion.</value></data>
   <data name="WorkspaceShell_SelectAgentFirst" xml:space="preserve"><value>Select an agent from the Agents page to view its details.</value></data>
   <data name="WorkspaceShell_AgentSummary" xml:space="preserve"><value>{0} · {1} conversations</value></data>
@@ -7897,7 +7949,7 @@ Suas configurações, gateway, arquivos e modelos permanecem onde estão.</value
   <data name="WorkspaceShell_NoNativeWorkflow" xml:space="preserve"><value>The current gateway client does not expose this workflow. Check your gateway dashboard for supported extensions.</value></data>
   <data name="WorkspaceShell_NoActivity" xml:space="preserve"><value>No recent activity</value></data>
   <data name="WorkspaceShell_ActivityEmpty" xml:space="preserve"><value>Agent events will appear here as the connected gateway sends them.</value></data>
-  <data name="WorkspaceShell_CompanionApp" xml:space="preserve"><value>Smart-Agent Windows companion</value></data>
+  <data name="WorkspaceShell_CompanionApp" xml:space="preserve"><value>Companion do Smart-Agent para Windows</value></data>
   <data name="WorkspaceShell_OpenChat" xml:space="preserve"><value>Open chat</value></data>
   <data name="WorkspaceShell_Details" xml:space="preserve"><value>View details</value></data>
   <data name="WorkspaceShell_AgentSettings" xml:space="preserve"><value>Agent settings</value></data>
@@ -7950,4 +8002,25 @@ Suas configurações, gateway, arquivos e modelos permanecem onde estão.</value
   <data name="Onboarding_AiSetup_LocalOwnershipInvalid" xml:space="preserve"><value>A propriedade salva da IA local, o modelo ou a configuração do gateway não corresponde mais. No perfil original do Companion, revise o gateway original e suas configurações de modelo, incluindo entradas alteradas na lista de modelos permitidos. Mantenha o comprovante de propriedade; não copie credenciais nem substitua o provedor.</value></data>
   <data name="Onboarding_AiSetup_LocalOwnershipUnavailable" xml:space="preserve"><value>Não foi possível verificar a propriedade ou a configuração do gateway original. Reconecte esse gateway e verifique novamente. Nada foi alterado.</value></data>
   <data name="Onboarding_AiSetup_LocalOwnershipFiles" xml:space="preserve"><value>Os arquivos da instalação de IA local gerenciada precisam de reparo. Nas configurações de IA local, pare o runtime e resolva a rota do gateway original antes de reparar os arquivos. Mantenha o comprovante de propriedade.</value></data>
+  <data name="ChatPage_SetupUnavailable" xml:space="preserve">
+    <value>O Gateway verificado durante a configuração não está conectado. Confira Conexão ou verifique novamente quando ele estiver disponível.</value>
+  </data>
+  <data name="ChatPage_SetupAuthorityUnconfirmed" xml:space="preserve">
+    <value>Não foi possível confirmar o Gateway e o agente verificados durante a configuração. Abra Conexão para verificá-los.</value>
+  </data>
+  <data name="ChatPage_SetupRenderingFailed" xml:space="preserve">
+    <value>Não foi possível exibir Chat. Verifique novamente. Se o problema persistir, abra Diagnóstico.</value>
+  </data>
+  <data name="ChatPage_SetupCheckAgain.Content" xml:space="preserve">
+    <value>Verificar novamente</value>
+  </data>
+  <data name="VoiceSettingsPage_SttProviderCombo.Header" xml:space="preserve"><value>Reconhecimento de fala</value></data>
+  <data name="VoiceSettingsPage_SttProviderLocal.Content" xml:space="preserve"><value>Whisper local (privado, offline)</value></data>
+  <data name="VoiceSettingsPage_SttProviderOpenAi.Content" xml:space="preserve"><value>OpenAI (online, maior precisão)</value></data>
+  <data name="VoiceSettingsPage_OpenAiApiKeyBox.Header" xml:space="preserve"><value>Chave de API da OpenAI</value></data>
+  <data name="VoiceSettingsPage_OpenAiModelText.Text" xml:space="preserve"><value>Modelo: gpt-transcribe. A fala gravada é enviada à OpenAI somente quando este provedor está selecionado. A chave de API é protegida com o Windows DPAPI.</value></data>
+  <data name="VoiceSettingsPage_OpenAiFallbackText.Text" xml:space="preserve"><value>Se a solicitação online falhar, um modelo Whisper local já baixado será usado automaticamente.</value></data>
+  <data name="VoiceSettingsPage_OpenAiReady" xml:space="preserve"><value>O reconhecimento de fala online da OpenAI está pronto.</value></data>
+  <data name="VoiceSettingsPage_OpenAiKeyRequired" xml:space="preserve"><value>Digite uma chave de API da OpenAI para habilitar o reconhecimento de fala online.</value></data>
+  <data name="VoiceSettingsPage_LocalRequirement" xml:space="preserve"><value>A entrada de voz só estará pronta depois que pelo menos um modelo de fala for baixado.</value></data>
 </root>

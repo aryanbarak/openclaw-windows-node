@@ -793,7 +793,7 @@ internal sealed class WindowManager : IWindowManager
             _callbacks.GetAppNotificationService()?.Show(new AppNotification
             {
                 Title = LocalizationHelper.GetString("Onboarding_NativeConnection_Title"),
-                Message = LocalizationHelper.GetString("Onboarding_Native_Failed"),
+                Message = LocalizationHelper.GetString("Onboarding_NativeConnection_Failed"),
                 Severity = AppNotificationSeverity.Error,
                 Source = "connection",
                 DedupeKey = "native-setup-incomplete-commit",
@@ -871,6 +871,7 @@ internal sealed class WindowManager : IWindowManager
                 publishNativeCompletion: _callbacks.PublishNativeCompletion,
                 applyNativeStartup: _callbacks.ApplyNativeStartup,
                 startupRegistrationAllowed: !AppIdentity.IsIsolated,
+                suggestedRemoteGatewayUrl: AppIdentity.DefaultRemoteGatewayUrl,
                 persistChoices: (config, startup, onlyStartup) => settingsWriter.Apply(config.CreatePatch(startup, onlyStartup)),
                 nativeConnectionHost: _callbacks.GetGatewayDirectConnectService() is { } directConnect &&
                     _callbacks.GetGatewayRegistry() is { } registry

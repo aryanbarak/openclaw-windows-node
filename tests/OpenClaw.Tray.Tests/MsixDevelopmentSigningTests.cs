@@ -72,7 +72,7 @@ public sealed class MsixDevelopmentSigningTests
         var packagingScript = File.ReadAllText(Path.Combine(root, "scripts", "Build-StoreMsix.ps1"));
 
         Assert.Contains("$buildStoreMsix = ($Msix -eq \"Store\")", buildScript);
-        Assert.Contains("Smart-Agent Store MSIX packaging is not configured yet", buildScript);
+        Assert.DoesNotContain("Smart-Agent Store MSIX packaging is not configured yet", buildScript);
         Assert.Contains("$storeMsixRuntimeIdentifiers = @(\"win-x64\", \"win-arm64\")", buildScript);
         Assert.Contains(@"scripts\Build-StoreMsix.ps1", buildScript);
 
@@ -99,9 +99,10 @@ public sealed class MsixDevelopmentSigningTests
 
         // Exactly one package per architecture, deterministically named, with provenance.
         Assert.Contains("$builtPackages.Count -ne 1", packagingScript);
-        Assert.Contains("\"OpenClaw-$Architecture.msix\"", packagingScript);
-        Assert.Contains(@"artifacts\msix\$storeArchitecture\OpenClaw-$storeArchitecture.msix", buildScript);
+        Assert.Contains("\"SmartAgent-$Architecture.msix\"", packagingScript);
+        Assert.Contains(@"artifacts\msix\$storeArchitecture\SmartAgent-$storeArchitecture.msix", buildScript);
         Assert.Contains("msix-metadata.json", packagingScript);
+        Assert.Contains("https://github.com/aryanbarak/openclaw-windows-node", packagingScript);
         Assert.Contains("signed = $false", packagingScript);
         Assert.Contains("sourceTreeDirty = $sourceTreeDirty", packagingScript);
 
@@ -160,7 +161,7 @@ public sealed class MsixDevelopmentSigningTests
         Assert.Contains("xmlns:com=", manifest);
         Assert.Contains("windows.toastNotificationActivation", manifest);
         Assert.Contains("windows.comServer", manifest);
-        Assert.Contains("4195C1A8-252F-46CD-9CC1-E9593CF15D17", manifest);
+        Assert.Contains("EF9297B3-EEEB-4E50-8306-D1D118E04BC7", manifest);
         Assert.Contains("Arguments=\"-ToastActivated\"", manifest);
         Assert.Contains("Microsoft.VCLibs.140.00.UWPDesktop", manifest);
         Assert.Contains("MinVersion=\"14.0.33728.0\"", manifest);
@@ -372,8 +373,10 @@ public sealed class MsixDevelopmentSigningTests
         var project = File.ReadAllText(Path.Combine(
             root, "src", "OpenClaw.Tray.WinUI", "OpenClaw.Tray.WinUI.csproj"));
 
-        // Smart-Agent owns the visible package labels. Production Store identity/publisher are
-        // deliberately separate and remain fail-closed until Partner Center values are approved.
+        // "Smart-Agent" is the reserved Partner Center name, and these strings are what the
+        // Store listing, the Start menu tile, and Startup Apps display. Package identity is
+        // Identity/@Name plus @Publisher, so display names are labels only and changing them
+        // breaks nothing, which is precisely why a silent revert would otherwise go unnoticed.
         Assert.Contains("<DisplayName>Smart-Agent</DisplayName>", manifest);
         Assert.Contains(@"DisplayName=""Smart-Agent""", manifest);
         Assert.DoesNotContain("OpenClaw Companion", manifest);

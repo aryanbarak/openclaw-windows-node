@@ -90,12 +90,19 @@ public record class SettingsData
     public bool NodeSttEnabled { get; set; } = false;
     /// <summary>STT language: "auto" for Whisper auto-detect, or a BCP-47 tag like "en-US".</summary>
     public string SttLanguage { get; set; } = "auto";
+    /// <summary>Speech recognition provider: "local" or "openai".</summary>
+    public string SttProvider { get; set; } = "local";
+    /// <summary>
+    /// OpenAI API key storage slot. When persisted by the Windows tray's
+    /// SettingsManager this is an opaque dpapi:-prefixed blob, not plaintext.
+    /// </summary>
+    public string? SttOpenAiApiKey { get; set; }
     /// <summary>Whisper model name: "tiny", "base", or "small".</summary>
     public string SttModelName { get; set; } = "base";
     /// <summary>Seconds of silence before auto-submit in voice chat mode.</summary>
     public float SttSilenceTimeout { get; set; } = 2.5f;
-    /// <summary>Enable TTS playback of responses during voice sessions.</summary>
-    public bool VoiceTtsEnabled { get; set; } = true;
+    /// <summary>Opt in to automatic read-aloud of chat responses. Manual Read aloud is independent.</summary>
+    public bool VoiceTtsEnabled { get; set; } = false;
     /// <summary>Show tool-call and usage chips inline in the chat timeline.</summary>
     public bool ShowChatToolCalls { get; set; } = true;
     /// <summary>Play audio feedback chimes on listen start/stop.</summary>

@@ -1209,6 +1209,10 @@
                                          x:Name="AddSshLocalPortBox"
                                          Header="Local port"
                                          PlaceholderText="18789"/>
+                                <TextBox x:Uid="ConnectionPage_SshRemoteHost" Grid.Column="1"
+                                         x:Name="AddSshRemoteHostBox"
+                                         Header="Remote host (on SSH server)"
+                                         PlaceholderText="127.0.0.1"/>
                             </Grid>
                         </StackPanel>
                     </Expander>

@@ -12,7 +12,7 @@
         <StackPanel Grid.Row="0" HorizontalAlignment="Stretch" Spacing="4">
             <controls:OnboardingMascot x:Name="MascotHero" Mood="Idle"
                                       HorizontalAlignment="Center" />
-            <TextBlock x:Uid="Onboarding_V2_WelcomeTitle" Text="Welcome to Smart-Agent"
+            <TextBlock x:Name="WelcomeTitle" x:Uid="Onboarding_V2_WelcomeTitle" Text="Welcome to Smart-Agent"
                        Style="{StaticResource TitleTextBlockStyle}"
                        HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
             <TextBlock x:Name="WelcomeDescription" x:Uid="Onboarding_Flow_WelcomeDescription"

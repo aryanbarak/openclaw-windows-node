@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace OpenClaw.Connection;
 
 /// <summary>
@@ -15,10 +17,12 @@ public sealed record GatewayRecord
     /// <summary>User-facing label (e.g. "Home Gateway").</summary>
     public string? FriendlyName { get; init; }
 
-    /// <summary>Long-lived shared token for any device.</summary>
+    /// <summary>Long-lived shared token for any device. Encrypted at rest with DPAPI.</summary>
+    [JsonConverter(typeof(DpapiProtectedStringJsonConverter))]
     public string? SharedGatewayToken { get; init; }
 
-    /// <summary>One-time bootstrap token for first-time pairing.</summary>
+    /// <summary>One-time bootstrap token for first-time pairing. Encrypted at rest with DPAPI.</summary>
+    [JsonConverter(typeof(DpapiProtectedStringJsonConverter))]
     public string? BootstrapToken { get; init; }
 
     /// <summary>Last successful connection time.</summary>
@@ -236,11 +240,16 @@ public static class GatewayRecordEditing
     }
 }
 
-/// <summary>Per-gateway SSH tunnel configuration.</summary>
+/// <summary>
+/// Per-gateway SSH tunnel configuration. <see cref="RemoteHost"/> is the forward target as
+/// seen from the SSH server: loopback for a Gateway listening on the server itself, or a
+/// private address (for example a container bridge IP) for a Gateway that publishes no port.
+/// </summary>
 public sealed record SshTunnelConfig(
     string User,
     string Host,
     int RemotePort,
     int LocalPort,
     bool IncludeBrowserProxyForward = false,
-    int SshPort = 22);
+    int SshPort = 22,
+    string RemoteHost = OpenClaw.Shared.SshTunnelCommandLine.DefaultRemoteHost);

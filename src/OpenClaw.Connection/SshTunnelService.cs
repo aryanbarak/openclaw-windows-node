@@ -174,7 +174,10 @@ public sealed class SshTunnelService : ISshTunnelManager
         {
             var user = tunnel.User.Trim();
             var host = tunnel.Host.Trim();
-            tunnel = tunnel with { User = user, Host = host };
+            var remoteHost = string.IsNullOrWhiteSpace(tunnel.RemoteHost)
+                ? SshTunnelCommandLine.DefaultRemoteHost
+                : tunnel.RemoteHost.Trim();
+            tunnel = tunnel with { User = user, Host = host, RemoteHost = remoteHost };
 
             var spec = BuildSpec(
                 user,
@@ -182,7 +185,8 @@ public sealed class SshTunnelService : ISshTunnelManager
                 tunnel.RemotePort,
                 tunnel.LocalPort,
                 tunnel.IncludeBrowserProxyForward,
-                tunnel.SshPort);
+                tunnel.SshPort,
+                remoteHost);
 
             lock (_stateLock)
             {
@@ -277,6 +281,7 @@ public sealed class SshTunnelService : ISshTunnelManager
         var localPort = tunnel.LocalPort;
         var includeBrowserProxyForward = tunnel.IncludeBrowserProxyForward;
         var sshPort = tunnel.SshPort;
+        var remoteHost = tunnel.RemoteHost;
         var psi = new ProcessStartInfo
         {
             FileName = "ssh",
@@ -286,7 +291,8 @@ public sealed class SshTunnelService : ISshTunnelManager
                 remotePort,
                 localPort,
                 includeBrowserProxyForward,
-                sshPort),
+                sshPort,
+                remoteHost),
             UseShellExecute = false,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
@@ -444,10 +450,10 @@ public sealed class SshTunnelService : ISshTunnelManager
             }
         }
 
-        _logger.Info($"SSH tunnel started: 127.0.0.1:{localPort} -> 127.0.0.1:{remotePort} via {user}@{host}:{sshPort}");
+        _logger.Info($"SSH tunnel started: 127.0.0.1:{localPort} -> {remoteHost}:{remotePort} via {user}@{host}:{sshPort}");
         if (includeBrowserProxyForward)
         {
-            _logger.Info($"SSH tunnel browser proxy forward started: 127.0.0.1:{localPort + 2} -> 127.0.0.1:{remotePort + 2} via {user}@{host}:{sshPort}");
+            _logger.Info($"SSH tunnel browser proxy forward started: 127.0.0.1:{localPort + 2} -> {remoteHost}:{remotePort + 2} via {user}@{host}:{sshPort}");
         }
     }
 
@@ -473,8 +479,8 @@ public sealed class SshTunnelService : ISshTunnelManager
         LastError = $"SSH tunnel exited unexpectedly with code {exitCode}; restart is scheduled.";
     }
 
-    private static string BuildSpec(string user, string host, int remotePort, int localPort, bool includeBrowserProxyForward, int sshPort)
-        => $"{user}@{host}:{sshPort}:{localPort}:{remotePort}:browserProxy={includeBrowserProxyForward}";
+    private static string BuildSpec(string user, string host, int remotePort, int localPort, bool includeBrowserProxyForward, int sshPort, string remoteHost)
+        => $"{user}@{host}:{sshPort}:{localPort}:{remoteHost}:{remotePort}:browserProxy={includeBrowserProxyForward}";
 
     public void Dispose()
     {
