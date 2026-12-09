@@ -267,11 +267,10 @@ public abstract class WebSocketClientBase : IDisposable
 
             ws.Options.KeepAliveInterval = TimeSpan.FromSeconds(30);
 
-            // Set Origin header (convert ws/wss to http/https)
+            // No Origin header: this is a native client, not a browser page. The Gateway
+            // origin-checks every connection that sends one, and a synthetic loopback Origin
+            // is rejected when an SSH tunnel reaches the Gateway from a non-loopback address.
             var uri = new Uri(_gatewayUrl);
-            var originScheme = uri.Scheme == "wss" ? "https" : "http";
-            var origin = $"{originScheme}://{uri.Host}:{uri.Port}";
-            ws.Options.SetRequestHeader("Origin", origin);
 
             if (!string.IsNullOrEmpty(_credentials))
             {

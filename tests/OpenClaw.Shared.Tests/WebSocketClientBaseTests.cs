@@ -578,6 +578,29 @@ public class WebSocketClientBaseTests
     }
 
     [Fact]
+    public async Task ConnectAsync_DoesNotSendBrowserOriginHeader()
+    {
+        // The Gateway origin-checks any client that sends Origin. Through an SSH tunnel to a
+        // container address a synthetic loopback Origin is rejected before token auth and pairing.
+        using var server = new ControlledUpgradeWebSocketServer(ControlledUpgradeBehavior.Upgrade);
+        using var client = new TestWebSocketClient(server.WebSocketUrl, "token", _logger)
+        {
+            AutoReconnectEnabled = false,
+        };
+
+        await client.ConnectAsync().WaitAsync(TimeSpan.FromSeconds(2));
+        await server.UpgradeCompleted.WaitAsync(TimeSpan.FromSeconds(5));
+
+        var headerNames = server.FirstRequestHeaders!
+            .Split("\r\n", StringSplitOptions.RemoveEmptyEntries)
+            .Skip(1)
+            .Select(line => line.Split(':', 2)[0].Trim())
+            .ToList();
+        Assert.Contains("Sec-WebSocket-Key", headerNames, StringComparer.OrdinalIgnoreCase);
+        Assert.DoesNotContain("Origin", headerNames, StringComparer.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public async Task ConnectAsync_NewerFailedAttempt_DoesNotAbandonActiveReconnectLoop()
     {
         using var server = new ControlledUpgradeWebSocketServer(
@@ -1193,6 +1216,7 @@ internal sealed class ControlledUpgradeWebSocketServer : IDisposable
 
     public string WebSocketUrl { get; }
     public int RequestCount => Volatile.Read(ref _requestCount);
+    public string? FirstRequestHeaders { get; private set; }
     public Task FirstRequestReceived => _firstRequestReceived.Task;
     public Task FirstStalledClientClosed => _firstStalledClientClosed.Task;
     public Task UpgradeCompleted => _upgradeCompleted.Task;
@@ -1272,6 +1296,7 @@ internal sealed class ControlledUpgradeWebSocketServer : IDisposable
             requestNumber = Interlocked.Increment(ref _requestCount);
             if (requestNumber == 1)
             {
+                FirstRequestHeaders = request;
                 _firstRequestReceived.TrySetResult();
             }
 
