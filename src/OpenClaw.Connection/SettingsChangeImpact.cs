@@ -40,7 +40,8 @@ public static class SettingsChangeClassifier
             prev.SshTunnelHost != next.SshTunnelHost ||
             prev.SshTunnelSshPort != next.SshTunnelSshPort ||
             prev.SshTunnelRemotePort != next.SshTunnelRemotePort ||
-            prev.SshTunnelLocalPort != next.SshTunnelLocalPort)
+            prev.SshTunnelLocalPort != next.SshTunnelLocalPort ||
+            !string.Equals(prev.SshTunnelRemoteHost, next.SshTunnelRemoteHost, StringComparison.OrdinalIgnoreCase))
             return SettingsChangeImpact.OperatorReconnectRequired;
 
         // EnableNodeMode toggled → node reconnect

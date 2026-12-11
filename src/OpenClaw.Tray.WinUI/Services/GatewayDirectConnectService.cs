@@ -668,6 +668,7 @@ internal sealed class GatewayDirectConnectService
                 _settings.SshTunnelSshPort = ssh.SshPort;
                 _settings.SshTunnelRemotePort = ssh.RemotePort;
                 _settings.SshTunnelLocalPort = ssh.LocalPort;
+                _settings.SshTunnelRemoteHost = ssh.RemoteHost;
             }
         });
     }
@@ -691,7 +692,8 @@ internal sealed class GatewayDirectConnectService
         string SshHost,
         int SshPort,
         int SshRemotePort,
-        int SshLocalPort)
+        int SshLocalPort,
+        string SshRemoteHost)
     {
         public static ConnectionSettingsSnapshot Capture(SettingsManager settings) =>
             new(
@@ -701,7 +703,8 @@ internal sealed class GatewayDirectConnectService
                 settings.SshTunnelHost,
                 settings.SshTunnelSshPort,
                 settings.SshTunnelRemotePort,
-                settings.SshTunnelLocalPort);
+                settings.SshTunnelLocalPort,
+                settings.SshTunnelRemoteHost);
 
         public void Restore(SettingsManager settings)
         {
@@ -714,6 +717,7 @@ internal sealed class GatewayDirectConnectService
                 settings.SshTunnelSshPort = SshPort;
                 settings.SshTunnelRemotePort = SshRemotePort;
                 settings.SshTunnelLocalPort = SshLocalPort;
+                settings.SshTunnelRemoteHost = SshRemoteHost;
             });
         }
     }

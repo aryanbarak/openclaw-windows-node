@@ -12,6 +12,7 @@ public sealed record ConnectionSettingsSnapshot(
     int SshTunnelSshPort,
     int SshTunnelRemotePort,
     int SshTunnelLocalPort,
+    string? SshTunnelRemoteHost,
     bool EnableNodeMode,
     bool EnableMcpServer,
     bool NodeCanvasEnabled,

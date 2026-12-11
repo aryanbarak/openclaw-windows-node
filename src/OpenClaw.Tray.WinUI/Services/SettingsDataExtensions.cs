@@ -13,6 +13,7 @@ public static class SettingsDataExtensions
         settings.SshTunnelSshPort,
         settings.SshTunnelRemotePort,
         settings.SshTunnelLocalPort,
+        settings.SshTunnelRemoteHost,
         settings.EnableNodeMode,
         settings.EnableMcpServer,
         settings.NodeCanvasEnabled,

@@ -17,6 +17,7 @@ public class SettingsRoundTripTests
             SshTunnelHost = "remote-host",
             SshTunnelSshPort = 2222,
             SshTunnelRemotePort = 18789,
+            SshTunnelRemoteHost = "172.29.87.3",
             SshTunnelLocalPort = 28789,
             AutoStart = true,
             GlobalHotkeyEnabled = false,
@@ -90,6 +91,7 @@ public class SettingsRoundTripTests
         Assert.Equal(original.SshTunnelHost, restored.SshTunnelHost);
         Assert.Equal(original.SshTunnelSshPort, restored.SshTunnelSshPort);
         Assert.Equal(original.SshTunnelRemotePort, restored.SshTunnelRemotePort);
+        Assert.Equal(original.SshTunnelRemoteHost, restored.SshTunnelRemoteHost);
         Assert.Equal(original.SshTunnelLocalPort, restored.SshTunnelLocalPort);
         Assert.Equal(original.AutoStart, restored.AutoStart);
         Assert.Equal(original.GlobalHotkeyEnabled, restored.GlobalHotkeyEnabled);

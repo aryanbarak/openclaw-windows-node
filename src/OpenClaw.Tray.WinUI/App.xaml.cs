@@ -1926,7 +1926,8 @@ public partial class App : Application, OpenClawTray.Services.IAppCommands, IPer
                         _settings.SshTunnelHost ?? "",
                         _settings.SshTunnelRemotePort,
                         _settings.SshTunnelLocalPort,
-                        SshPort: _settings.SshTunnelSshPort))
+                        SshPort: _settings.SshTunnelSshPort,
+                        RemoteHost: _settings.SshTunnelRemoteHost))
                     : null,
             };
             _gatewayRegistry.AddOrUpdate(record);

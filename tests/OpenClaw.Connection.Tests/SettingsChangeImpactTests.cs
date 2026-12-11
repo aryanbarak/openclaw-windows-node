@@ -12,6 +12,7 @@ public class SettingsChangeImpactTests
         int sshTunnelSshPort = 22,
         int sshTunnelRemotePort = 0,
         int sshTunnelLocalPort = 0,
+        string? sshTunnelRemoteHost = null,
         bool enableNodeMode = false,
         bool enableMcpServer = false,
         bool nodeCanvasEnabled = false,
@@ -31,6 +32,7 @@ public class SettingsChangeImpactTests
         sshTunnelSshPort,
         sshTunnelRemotePort,
         sshTunnelLocalPort,
+        sshTunnelRemoteHost,
         enableNodeMode,
         enableMcpServer,
         nodeCanvasEnabled,
@@ -89,6 +91,15 @@ public class SettingsChangeImpactTests
     {
         var prev = MakeSnapshot(gatewayUrl: "wss://test", useSshTunnel: true, sshTunnelSshPort: 22);
         var next = MakeSnapshot(gatewayUrl: "wss://test", useSshTunnel: true, sshTunnelSshPort: 2222);
+        Assert.Equal(SettingsChangeImpact.OperatorReconnectRequired,
+            SettingsChangeClassifier.Classify(prev, next));
+    }
+
+    [Fact]
+    public void SshTunnelRemoteHostChanged_ReturnsOperatorReconnect()
+    {
+        var prev = MakeSnapshot(gatewayUrl: "wss://test", useSshTunnel: true, sshTunnelRemoteHost: "127.0.0.1");
+        var next = MakeSnapshot(gatewayUrl: "wss://test", useSshTunnel: true, sshTunnelRemoteHost: "172.29.87.3");
         Assert.Equal(SettingsChangeImpact.OperatorReconnectRequired,
             SettingsChangeClassifier.Classify(prev, next));
     }

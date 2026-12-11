@@ -21,6 +21,7 @@ public record class SettingsData
     public int SshTunnelSshPort { get; set; } = 22;
     public int SshTunnelRemotePort { get; set; } = 18789;
     public int SshTunnelLocalPort { get; set; } = 18789;
+    public string SshTunnelRemoteHost { get; set; } = "127.0.0.1";
     public bool AutoStart { get; set; } = true;
     public bool GlobalHotkeyEnabled { get; set; } = true;
     /// <summary>

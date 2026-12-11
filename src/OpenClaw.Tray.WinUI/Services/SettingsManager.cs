@@ -51,6 +51,7 @@ public class SettingsManager
     public int SshTunnelSshPort { get => IsValidPort(_data.SshTunnelSshPort) ? _data.SshTunnelSshPort : 22; set => _data = _data with { SshTunnelSshPort = value }; }
     public int SshTunnelRemotePort { get => _data.SshTunnelRemotePort <= 0 ? 18789 : _data.SshTunnelRemotePort; set => _data = _data with { SshTunnelRemotePort = value }; }
     public int SshTunnelLocalPort { get => _data.SshTunnelLocalPort <= 0 ? 18789 : _data.SshTunnelLocalPort; set => _data = _data with { SshTunnelLocalPort = value }; }
+    public string SshTunnelRemoteHost { get => string.IsNullOrWhiteSpace(_data.SshTunnelRemoteHost) ? SshTunnelCommandLine.DefaultRemoteHost : _data.SshTunnelRemoteHost; set => _data = _data with { SshTunnelRemoteHost = value }; }
     /// <inheritdoc cref="SettingsData.BrowserControlPort"/>
     public int? BrowserControlPort { get => _data.BrowserControlPort; set => _data = _data with { BrowserControlPort = value }; }
     public string? LegacyToken { get; private set; }
@@ -363,6 +364,7 @@ public class SettingsManager
             SshTunnelSshPort = IsValidPort(loaded.SshTunnelSshPort) ? loaded.SshTunnelSshPort : defaults.SshTunnelSshPort,
             SshTunnelRemotePort = loaded.SshTunnelRemotePort <= 0 ? defaults.SshTunnelRemotePort : loaded.SshTunnelRemotePort,
             SshTunnelLocalPort = loaded.SshTunnelLocalPort <= 0 ? defaults.SshTunnelLocalPort : loaded.SshTunnelLocalPort,
+            SshTunnelRemoteHost = string.IsNullOrWhiteSpace(loaded.SshTunnelRemoteHost) ? defaults.SshTunnelRemoteHost : loaded.SshTunnelRemoteHost,
             NotificationSound = loaded.NotificationSound ?? defaults.NotificationSound,
             SttLanguage = string.IsNullOrWhiteSpace(loaded.SttLanguage) ? defaults.SttLanguage : loaded.SttLanguage,
             SttProvider = string.Equals(loaded.SttProvider, OpenAiSpeechToTextService.ProviderName, StringComparison.OrdinalIgnoreCase) ? OpenAiSpeechToTextService.ProviderName : defaults.SttProvider,
@@ -459,6 +461,7 @@ public class SettingsManager
         SshTunnelHost = SshTunnelHost,
         SshTunnelRemotePort = SshTunnelRemotePort,
         SshTunnelLocalPort = SshTunnelLocalPort,
+        SshTunnelRemoteHost = SshTunnelRemoteHost,
         NotificationSound = NotificationSound,
         SttLanguage = SttLanguage,
         SttProvider = SttProvider,
