@@ -104,7 +104,7 @@ public class SystemCapability : NodeCapabilityBase
         {
             "system.notify" => await HandleNotifyAsync(request),
             "system.run" => await HandleRunAsync(request),
-            "system.run.prepare" => HandleRunPrepare(request),
+            "system.run.prepare" => await HandleRunPrepareAsync(request),
             "system.which" => HandleWhich(request),
             "system.execApprovals.get" => await HandleExecApprovalsGetAsync(),
             "system.execApprovals.set" => await HandleExecApprovalsSetAsync(request),
@@ -194,21 +194,49 @@ public class SystemCapability : NodeCapabilityBase
     
     /// <summary>
     /// Pre-flight for system.run: validates and echoes back the canonical execution plan
-    /// without running anything.
+    /// and the agent's resolved exec policy without running anything.
     /// The gateway uses this to build its approval context before the actual run.
     /// </summary>
-    private NodeInvokeResponse HandleRunPrepare(NodeInvokeRequest request)
+    private async Task<NodeInvokeResponse> HandleRunPrepareAsync(NodeInvokeRequest request)
     {
         var validation = ExecApprovalV2InputValidator.Validate(request);
         if (!validation.IsValid)
             return Error($"Invalid system.run request: {validation.Error!.Reason}");
 
+        if (_approvalsStore == null)
+            return Error("No exec approvals store configured");
+
         var validated = validation.Request!;
         var argv = validated.Argv;
         var rawCommand = GetStringArg(request.Args, "rawCommand");
 
+        ExecSecurity resolvedSecurity;
+        ExecAsk resolvedAsk;
+        try
+        {
+            // Verify the approvals store is readable and valid (fail closed on malformed/unreadable state)
+            // before resolving the exact agent policy enforced by ExecApprovalsCoordinator at execution time.
+            _ = await _approvalsStore.GetSnapshotAsync().ConfigureAwait(false);
+            var resolved = _approvalsStore.ResolveReadOnly(validated.AgentId);
+            resolvedSecurity = resolved.Defaults.Security;
+            resolvedAsk = ToGatewayExecAsk(resolved.Defaults.Ask);
+        }
+        catch (Exception ex)
+        {
+            Logger.Error("system.run.prepare failed to resolve exec approvals", ex);
+            return Error("Failed to resolve exec approvals policy");
+        }
+
         Logger.Info(
             $"system.run.prepare: {rawCommand ?? FormatExecCommand(argv)} (cwd={validated.Cwd ?? "default"})");
+
+        var execPolicy = System.Text.Json.JsonSerializer.SerializeToElement(
+            new
+            {
+                security = resolvedSecurity,
+                ask = resolvedAsk,
+            },
+            ExecApprovalsStore.JsonOptions);
 
         return Success(new
         {
@@ -220,7 +248,8 @@ public class SystemCapability : NodeCapabilityBase
                 rawCommand,
                 agentId = validated.AgentId,
                 sessionKey = validated.SessionKey
-            }
+            },
+            execPolicy
         });
     }
     
@@ -525,6 +554,7 @@ public class SystemCapability : NodeCapabilityBase
             Defaults = file.Defaults,
             Agents = file.Agents,
         };
+        var resolvedDefaults = ResolvePolicy(file, agentId: null, includeWildcard: false);
         return new
         {
             path = snapshot.Path,
@@ -533,8 +563,22 @@ public class SystemCapability : NodeCapabilityBase
             file = System.Text.Json.JsonSerializer.SerializeToElement(
                 redactedFile,
                 ExecApprovalsStore.JsonOptions),
+            resolvedDefaults = System.Text.Json.JsonSerializer.SerializeToElement(
+                new
+                {
+                    security = resolvedDefaults.Security,
+                    ask = ToGatewayExecAsk(resolvedDefaults.Ask),
+                    askFallback = resolvedDefaults.AskFallback,
+                    autoAllowSkills = resolvedDefaults.AutoAllowSkills,
+                },
+                ExecApprovalsStore.JsonOptions),
         };
     }
+
+    // Gateway ExecAsk schema accepts "off" | "on-miss" | "always"; map node-local
+    // non-interactive ExecAsk.Deny to the strictest valid Gateway value ("always").
+    private static ExecAsk ToGatewayExecAsk(ExecAsk ask)
+        => ask == ExecAsk.Deny ? ExecAsk.Always : ask;
 
     private static string? ValidateExecApprovalsDelta(
         ExecApprovalsFile current,

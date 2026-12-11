@@ -202,19 +202,32 @@ public class SystemCapabilityTests
     [Fact]
     public async Task RunPrepare_ReturnsCommandText_ForArray()
     {
-        var cap = new SystemCapability(NullLogger.Instance);
-        var req = new NodeInvokeRequest
+        var tempDir = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(tempDir);
+        try
         {
-            Id = "p1",
-            Command = "system.run.prepare",
-            Args = Parse("""{"command":["echo","hello world"]}""")
-        };
+            var cap = new SystemCapability(NullLogger.Instance);
+            cap.SetApprovalsStore(new ExecApprovalsStore(tempDir, NullLogger.Instance));
+            var req = new NodeInvokeRequest
+            {
+                Id = "p1",
+                Command = "system.run.prepare",
+                Args = Parse("""{"command":["echo","hello world"]}""")
+            };
 
-        var res = await cap.ExecuteAsync(req);
-        Assert.True(res.Ok);
-        var payload = JsonSerializer.Deserialize<JsonElement>(JsonSerializer.Serialize(res.Payload));
-        Assert.True(payload.TryGetProperty("cmdText", out var cmdText));
-        Assert.Contains("echo", cmdText.GetString());
+            var res = await cap.ExecuteAsync(req);
+            Assert.True(res.Ok);
+            var payload = JsonSerializer.Deserialize<JsonElement>(JsonSerializer.Serialize(res.Payload));
+            Assert.True(payload.TryGetProperty("cmdText", out var cmdText));
+            Assert.Contains("echo", cmdText.GetString());
+            var execPolicy = payload.GetProperty("execPolicy");
+            Assert.Equal("allowlist", execPolicy.GetProperty("security").GetString());
+            Assert.Equal("on-miss", execPolicy.GetProperty("ask").GetString());
+        }
+        finally
+        {
+            Directory.Delete(tempDir, true);
+        }
     }
 
     [Fact]
@@ -236,51 +249,72 @@ public class SystemCapabilityTests
     [Fact]
     public async Task RunPrepare_ReturnsPlan_WithArgvAndCwd()
     {
-        var cap = new SystemCapability(NullLogger.Instance);
-        var req = new NodeInvokeRequest
+        var tempDir = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(tempDir);
+        try
         {
-            Id = "p3",
-            Command = "system.run.prepare",
-            Args = Parse("""{"command":["ls","-la"],"cwd":"/tmp","agentId":"agent1","sessionKey":"spoofed"}"""),
-            SessionKey = "trusted-session"
-        };
+            var cap = new SystemCapability(NullLogger.Instance);
+            cap.SetApprovalsStore(new ExecApprovalsStore(tempDir, NullLogger.Instance));
+            var req = new NodeInvokeRequest
+            {
+                Id = "p3",
+                Command = "system.run.prepare",
+                Args = Parse("""{"command":["ls","-la"],"cwd":"/tmp","agentId":"agent1","sessionKey":"spoofed"}"""),
+                SessionKey = "trusted-session"
+            };
 
-        var res = await cap.ExecuteAsync(req);
-        Assert.True(res.Ok);
-        var payload = JsonSerializer.Deserialize<JsonElement>(JsonSerializer.Serialize(res.Payload));
-        Assert.True(payload.TryGetProperty("plan", out var plan));
-        Assert.True(plan.TryGetProperty("argv", out var argv));
-        Assert.Equal(2, argv.GetArrayLength());
-        Assert.True(plan.TryGetProperty("cwd", out var cwd));
-        Assert.Equal("/tmp", cwd.GetString());
-        Assert.True(plan.TryGetProperty("agentId", out var agentId));
-        Assert.Equal("agent1", agentId.GetString());
-        Assert.Equal("trusted-session", plan.GetProperty("sessionKey").GetString());
+            var res = await cap.ExecuteAsync(req);
+            Assert.True(res.Ok);
+            var payload = JsonSerializer.Deserialize<JsonElement>(JsonSerializer.Serialize(res.Payload));
+            Assert.True(payload.TryGetProperty("plan", out var plan));
+            Assert.True(plan.TryGetProperty("argv", out var argv));
+            Assert.Equal(2, argv.GetArrayLength());
+            Assert.True(plan.TryGetProperty("cwd", out var cwd));
+            Assert.Equal("/tmp", cwd.GetString());
+            Assert.True(plan.TryGetProperty("agentId", out var agentId));
+            Assert.Equal("agent1", agentId.GetString());
+            Assert.Equal("trusted-session", plan.GetProperty("sessionKey").GetString());
+            Assert.True(payload.TryGetProperty("execPolicy", out _));
+        }
+        finally
+        {
+            Directory.Delete(tempDir, true);
+        }
     }
 
     [Fact]
     public async Task RunPrepare_PreservesCanonicalWrapperArgv()
     {
-        var cap = new SystemCapability(NullLogger.Instance);
-        var req = new NodeInvokeRequest
+        var tempDir = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(tempDir);
+        try
         {
-            Id = "p-shell",
-            Command = "system.run.prepare",
-            Args = Parse(
-                """{"command":["cmd.exe","/d","/s","/c","echo hi"],"rawCommand":"echo hi"}""")
-        };
+            var cap = new SystemCapability(NullLogger.Instance);
+            cap.SetApprovalsStore(new ExecApprovalsStore(tempDir, NullLogger.Instance));
+            var req = new NodeInvokeRequest
+            {
+                Id = "p-shell",
+                Command = "system.run.prepare",
+                Args = Parse(
+                    """{"command":["cmd.exe","/d","/s","/c","echo hi"],"rawCommand":"echo hi"}""")
+            };
 
-        var res = await cap.ExecuteAsync(req);
+            var res = await cap.ExecuteAsync(req);
 
-        Assert.True(res.Ok);
-        var payload = JsonSerializer.Deserialize<JsonElement>(JsonSerializer.Serialize(res.Payload));
-        Assert.Equal("echo hi", payload.GetProperty("cmdText").GetString());
-        var plan = payload.GetProperty("plan");
-        Assert.Equal(
-            ["cmd.exe", "/d", "/s", "/c", "echo hi"],
-            plan.GetProperty("argv").EnumerateArray().Select(item => item.GetString()!).ToArray());
-        Assert.False(plan.TryGetProperty("requestedShell", out _));
-        Assert.False(plan.TryGetProperty("effectiveShell", out _));
+            Assert.True(res.Ok);
+            var payload = JsonSerializer.Deserialize<JsonElement>(JsonSerializer.Serialize(res.Payload));
+            Assert.Equal("echo hi", payload.GetProperty("cmdText").GetString());
+            var plan = payload.GetProperty("plan");
+            Assert.Equal(
+                ["cmd.exe", "/d", "/s", "/c", "echo hi"],
+                plan.GetProperty("argv").EnumerateArray().Select(item => item.GetString()!).ToArray());
+            Assert.False(plan.TryGetProperty("requestedShell", out _));
+            Assert.False(plan.TryGetProperty("effectiveShell", out _));
+        }
+        finally
+        {
+            Directory.Delete(tempDir, true);
+        }
     }
 
     [Fact]
